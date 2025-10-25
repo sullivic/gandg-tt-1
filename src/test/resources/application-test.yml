@@ -5,8 +5,8 @@ spring:
         auditdatabaseservice.zoneidentifier: "Europe/London"
       client:
         protocol: http
-        port: 80
-        domainname: ip-api.com
+        port: 8089
+        domainname: 127.0.0.1
       service:
         parser.lowerlevel:
           likesparser.elementsaftersplitting: 2

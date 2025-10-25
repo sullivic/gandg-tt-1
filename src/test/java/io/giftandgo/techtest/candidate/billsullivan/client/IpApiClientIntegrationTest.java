@@ -20,6 +20,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @SpringBootTest
 public class IpApiClientIntegrationTest {
 
+    private static final String FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3 = "/json/%s?fields=status,message,countryCode,hosting,as,org,isp";
+
     private static final String VALID_AND_WELL_FORMED_IP_ADDRESS = "86.154.60.78";
     private static final String INVALID_IP_ADDRESS = "86.154.6x0.78333";
 
@@ -40,8 +42,6 @@ public class IpApiClientIntegrationTest {
                 restClient,
                 objectMapper);
     }
-
-    private static final String FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3 = "/json/%s?fields=status,message,countryCode,hosting,as,org,isp";
 
     @AfterEach
     void teardown() {
