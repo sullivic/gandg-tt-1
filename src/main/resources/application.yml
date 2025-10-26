@@ -1,0 +1,35 @@
+spring:
+  giftandgo:
+    ipapi:
+      database:
+        auditdatabaseservice.zoneidentifier: "Europe/London"
+      client:
+        protocol: http
+        port: 80
+        domainname: ip-api.com
+      service:
+        parser.lowerlevel:
+          likesparser.elementsaftersplitting: 2
+          likesparser.regexpattern: " "
+          fullnameortransportparser.elementsaftersplitting:
+            fullname: 2
+            transport: 3
+            regexpattern: " "
+          idcodeparser.idcodefixedlength: 6
+          idcodeparser.regex: "\\d[A-Z]\\d[A-z]\\d\\d"
+        ipapiservice:
+          banned-country-codes: "ES, US, CN"
+          data-centre-providers: "AWS, GCP, Azure"
+#            - ES
+#            - CN
+#            - US
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+#    password: ""
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate.ddl-auto: update
+  h2.console.enabled: true

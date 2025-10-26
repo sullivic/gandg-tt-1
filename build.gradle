@@ -1,0 +1,52 @@
+plugins {
+    id("org.springframework.boot") version("${springframeworkBootLibraryVersion}")//("3.5.5")
+    id("java")
+}
+
+version = '1.0.2-SNAPSHOT'
+group = 'io.giftandgo.techtest.candidate.billsullivan'
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:${springframeworkBootLibraryVersion}"))
+
+    compileOnly "org.projectlombok:lombok:${projectLombokLibraryVersion}"
+    annotationProcessor "org.projectlombok:lombok:${projectLombokLibraryVersion}"
+
+    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-json")
+
+    implementation("org.springframework:spring-web:${springframeworkLibraryVersion}")
+    implementation("org.springframework:spring-context:${springframeworkLibraryVersion}")
+
+    implementation("org.apache.commons:commons-lang3:${apacheCommonsLangThreeLibraryVersion}")
+
+    implementation("org.slf4j:slf4j-api:${slfFourJLibraryVersion}")
+
+    implementation "org.projectlombok:lombok:${projectLombokLibraryVersion}"
+
+    implementation("io.vavr:vavr:${vavrLibraryVersion}")
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    implementation "com.h2database:h2:${hTwoDatabaseVersion}"
+
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.wiremock:wiremock-standalone:${wiremockStandaloneVersion}")
+
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
