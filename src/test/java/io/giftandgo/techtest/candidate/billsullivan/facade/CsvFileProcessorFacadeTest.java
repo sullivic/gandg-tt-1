@@ -30,7 +30,7 @@ public class CsvFileProcessorFacadeTest {
     @Mock
     private MultipleLineProcessorServiceImpl multipleLineProcessorService;
 
-    private CsvFileProcessorFacadeInterface csvFileProcessorFacade;
+    private CsvFileProcessorFacade csvFileProcessorFacade;
 
     @BeforeEach
     public void setup() {

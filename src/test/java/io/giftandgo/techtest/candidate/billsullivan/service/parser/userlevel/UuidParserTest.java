@@ -7,7 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class UuidParserTest {
-    private static final UuidParserInterface UUID_PARSER = new UuidParserImpl();
+    private static final UuidParser UUID_PARSER = new UuidParserImpl();
 
     @Test
     void nullOrBlankOrEmptyInputParameterFailed() {

@@ -15,7 +15,7 @@ import java.time.ZonedDateTime;
 import java.util.Optional;
 
 @Service
-public class AuditDatabaseService implements AuditDatabaseServiceInterface {
+public class AuditDatabaseServiceImpl implements AuditDatabaseService2 {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
@@ -24,8 +24,8 @@ public class AuditDatabaseService implements AuditDatabaseServiceInterface {
 
     private static final UuidSupplier UUID_SUPPLIER = new UuidSupplier();
 
-    public AuditDatabaseService(AuditRepository auditRepository,
-                                @Value("${spring.giftandgo.ipapi.database.auditdatabaseservice.zoneidentifier}") String zoneIdentifier) {
+    public AuditDatabaseServiceImpl(AuditRepository auditRepository,
+                                    @Value("${spring.giftandgo.ipapi.database.auditdatabaseservice.zoneidentifier}") String zoneIdentifier) {
         this.auditRepository = auditRepository;
         this.zoneIdentifier = zoneIdentifier;
     }

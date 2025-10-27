@@ -2,7 +2,7 @@ package io.giftandgo.techtest.candidate.billsullivan.service.parser.userlevel;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
 
-public interface UuidParserInterface {
+public interface UuidParser {
 
     boolean processUuid(String parseUuidFromString) throws ValidationFailedException;
 }

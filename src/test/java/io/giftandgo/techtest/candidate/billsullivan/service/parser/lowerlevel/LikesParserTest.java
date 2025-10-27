@@ -8,7 +8,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class LikesParserTest {
 
-    private final LikesParserInterface likesParser = new LikesParserImpl(" ", 2);
+    private static final LikesParser LIKES_PARSER = new LikesParserImpl(" ", 2);
 
     @ParameterizedTest
     @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
@@ -20,7 +20,7 @@ public class LikesParserTest {
     void nullOrEmptyStringFailed(String inputParamToBeParsed) {
 
         // 1st+2nd+3rd] given+when
-        boolean parseLikesOk = likesParser.processLikes(inputParamToBeParsed);
+        boolean parseLikesOk = LIKES_PARSER.processLikes(inputParamToBeParsed);
         // 1st+2nd+3rd] then
         assertThat(parseLikesOk).isFalse();
 
@@ -42,7 +42,7 @@ public class LikesParserTest {
     @Test
     void validStringButInvalidStringFormatFailed() {
         // given+when
-        boolean parseLikesOkInvalidStringFormat = likesParser.processLikes("Likes Avocados And Pears");
+        boolean parseLikesOkInvalidStringFormat = LIKES_PARSER.processLikes("Likes Avocados And Pears");
         // then
         assertThat(parseLikesOkInvalidStringFormat).isFalse();
     }
@@ -50,7 +50,7 @@ public class LikesParserTest {
     @Test
     void validStringAndValidFloatFormatSuccess() {
         // given+when
-        boolean parseLikesOkValidStringFormat = likesParser.processLikes("Likes Pears");
+        boolean parseLikesOkValidStringFormat = LIKES_PARSER.processLikes("Likes Pears");
         // then
         assertThat(parseLikesOkValidStringFormat).isTrue();
     }

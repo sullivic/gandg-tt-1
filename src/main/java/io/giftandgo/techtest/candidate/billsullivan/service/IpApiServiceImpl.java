@@ -12,7 +12,7 @@ import java.util.function.Predicate;
 import org.springframework.beans.factory.annotation.Value;
 
 @Component
-public class IpApiServiceImpl implements IpApiServiceInterface {
+public class IpApiServiceImpl implements IpApiService {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 

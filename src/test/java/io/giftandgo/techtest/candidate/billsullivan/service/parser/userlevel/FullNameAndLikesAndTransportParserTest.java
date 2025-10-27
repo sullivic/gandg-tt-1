@@ -26,7 +26,7 @@ public class FullNameAndLikesAndTransportParserTest {
     @Mock
     private LikesParserImpl likesParser;
 
-    private FullNameAndLikesAndTransportParserInterface FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER;
+    private FullNameAndLikesAndTransportParser FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER;
 
     @BeforeEach
     public void setup() {

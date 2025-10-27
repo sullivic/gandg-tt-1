@@ -2,7 +2,7 @@ package io.giftandgo.techtest.candidate.billsullivan.service;
 
 import io.giftandgo.techtest.candidate.billsullivan.client.httpresponse.IpApiResponse;
 
-public interface IpApiServiceInterface {
+public interface IpApiService {
 
     IpApiResponse retrieveThenValidateIpIsWhitelisted(String checkThisIpAddress);
 

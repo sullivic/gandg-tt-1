@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class FullNameOrTransportParserTest {
-    private static final FullNameOrTransportParserInterface FULLNAME_OR_TRANSPORT_PARSER = new FullNameOrTransportParserImpl(" ", 2, 3);
+    private static final FullNameOrTransportParser FULLNAME_OR_TRANSPORT_PARSER = new FullNameOrTransportParserImpl(" ", 2, 3);
 
     @ParameterizedTest
     @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """

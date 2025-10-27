@@ -25,7 +25,7 @@ public class IpApiServiceTest {
     @Mock
     private IpApiClientImpl ipApiClient;
 
-    private IpApiServiceInterface ipApiService;
+    private IpApiService ipApiService;
 
     @BeforeEach
     public void setup() {
@@ -116,9 +116,9 @@ public class IpApiServiceTest {
 //                        .countryCode("GB")
 //                        .build();
 
-        when(ipApiClient.validateForWhitelistedIpAddress("")).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "+""));
+        when(ipApiClient.validateForWhitelistedIpAddress("")).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "));
         // when
-        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted("")).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "+"");
+        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted("")).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = ");
         verify(ipApiClient).validateForWhitelistedIpAddress("");
     }
 
@@ -136,10 +136,10 @@ public class IpApiServiceTest {
 //                        .countryCode("GB")
 //                        .build();
 
-        when(ipApiClient.validateForWhitelistedIpAddress("    ")).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "+""));
+        when(ipApiClient.validateForWhitelistedIpAddress("    ")).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "));
 
         // when
-        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted("    ")).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "+"");
+        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted("    ")).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = ");
         verify(ipApiClient).validateForWhitelistedIpAddress("    ");
     }
 

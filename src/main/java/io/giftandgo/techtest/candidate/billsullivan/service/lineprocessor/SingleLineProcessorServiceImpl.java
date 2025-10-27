@@ -1,7 +1,7 @@
 package io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
-import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.IdCodeParserInterface;
+import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.IdCodeParser;
 import io.giftandgo.techtest.candidate.billsullivan.service.parser.userlevel.*;
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.FullNameOrLikesOrTransportSelector;
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.TopOrAverageSpeedSelector;
@@ -18,23 +18,23 @@ import java.util.function.*;
 import static io.giftandgo.techtest.candidate.billsullivan.utils.FunctionalUtilLibrary.STRING_NULL_OR_BLANK;
 
 @Component
-public class SingleLineProcessorServiceImpl implements SingleLineProcessorServiceInterface {
+public class SingleLineProcessorServiceImpl implements SingleLineProcessorService {
 
     private final BiPredicate<String[], Integer> oneLineOuterFormatValidator = new OneLineOuterFormatValidator();
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
-    private final TopAndAverageSpeedParserInterface topAndAverageSpeedParser;
-    private final FullNameAndLikesAndTransportParserInterface fullNameAndLikesAndTransportParser;
-    private final UuidParserInterface uuidParser;
-    private final IdCodeParserInterface idCodeParser;
+    private final TopAndAverageSpeedParser topAndAverageSpeedParser;
+    private final FullNameAndLikesAndTransportParser fullNameAndLikesAndTransportParser;
+    private final UuidParser uuidParser;
+    private final IdCodeParser idCodeParser;
 
     private final BiFunction<String, String, String[]> stringSplitterUtil = new StringSplitterUtil();
 
-    public SingleLineProcessorServiceImpl(TopAndAverageSpeedParserInterface topAndAverageSpeedParser,
-                                          FullNameAndLikesAndTransportParserInterface fullNameAndLikesAndTransportParser,
-                                          UuidParserInterface uuidParser,
-                                          IdCodeParserInterface idCodeParser) {
+    public SingleLineProcessorServiceImpl(TopAndAverageSpeedParser topAndAverageSpeedParser,
+                                          FullNameAndLikesAndTransportParser fullNameAndLikesAndTransportParser,
+                                          UuidParser uuidParser,
+                                          IdCodeParser idCodeParser) {
         this.uuidParser = uuidParser;
         this.idCodeParser = idCodeParser;
         this.topAndAverageSpeedParser = topAndAverageSpeedParser;

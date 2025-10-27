@@ -5,6 +5,6 @@ import io.vavr.control.Either;
 import java.util.List;
 import java.util.Optional;
 
-public interface CsvFileProcessorFacadeInterface {
+public interface CsvFileProcessorFacade {
     Either<String/*Error message*/, Optional<List<OutputFileServiceDto>>> checkIpWhitelistedThenProcessUploadedFileContents(List<String> listOfLinesOfFileAsStrings, String requestCheckThisIpAddress);
 }

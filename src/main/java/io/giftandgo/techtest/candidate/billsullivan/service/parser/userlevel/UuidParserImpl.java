@@ -9,7 +9,7 @@ import java.util.UUID;
 import java.util.function.Function;
 
 @Component
-public class UuidParserImpl implements UuidParserInterface {
+public class UuidParserImpl implements UuidParser {
 
     private static final Function<String, Either<Exception, Optional<UUID>>> UUID_VALIDATOR = new UuidValidator();
 

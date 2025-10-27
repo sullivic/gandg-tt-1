@@ -23,7 +23,7 @@ public class TopAndAverageSpeedParserTest {
     @Mock
     private AverageSpeedOrTopSpeedParserImpl averageSpeedOrTopSpeedParser;
 
-    private TopAndAverageSpeedParserInterface TOP_AND_AVERAGE_SPEED_PARSER;
+    private TopAndAverageSpeedParser TOP_AND_AVERAGE_SPEED_PARSER;
 
     @BeforeEach
     public void setup() {

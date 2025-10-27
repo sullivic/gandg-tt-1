@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
-public class LikesParserImpl implements LikesParserInterface {
+public class LikesParserImpl implements LikesParser {
 
     private final BiFunction<String, Integer, Either<Exception, Optional<String[]>>> stringArrayValidator;
 

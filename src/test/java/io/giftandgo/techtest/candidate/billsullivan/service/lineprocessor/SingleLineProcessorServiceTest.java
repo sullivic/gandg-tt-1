@@ -35,7 +35,7 @@ public class SingleLineProcessorServiceTest {
     @Mock
     private IdCodeParserImpl idCodeParser;
 
-    private SingleLineProcessorServiceInterface singleLineProcessorService;
+    private SingleLineProcessorService singleLineProcessorService;
 
     @BeforeEach
     public void setup() {

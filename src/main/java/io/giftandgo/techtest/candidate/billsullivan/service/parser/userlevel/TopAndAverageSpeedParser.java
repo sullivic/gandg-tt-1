@@ -4,7 +4,7 @@ import io.giftandgo.techtest.candidate.billsullivan.service.exception.Validation
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.TopOrAverageSpeedSelector;
 import io.vavr.control.Either;
 
-public interface TopAndAverageSpeedParserInterface {
+public interface TopAndAverageSpeedParser {
 
     Either<Boolean, Float> processAverageOrTopSpeed(String averageOrTopSpeedString, TopOrAverageSpeedSelector topOrAverageSpeedSelector) throws ValidationFailedException;
 }

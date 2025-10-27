@@ -1,21 +1,21 @@
 package io.giftandgo.techtest.candidate.billsullivan.service.parser.userlevel;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
-import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.FullNameOrTransportParserInterface;
-import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.LikesParserInterface;
+import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.FullNameOrTransportParser;
+import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.LikesParser;
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.FullNameOrLikesOrTransportSelector;
 import io.vavr.control.Either;
 import org.springframework.stereotype.Component;
 
 @Component
-public class FullNameAndLikesAndTransportParserImpl implements FullNameAndLikesAndTransportParserInterface {//implements BiFunction<String, FullNameOrLikesOrTransportSelector, FullNameOrLikesOrTransportContainer> {
+public class FullNameAndLikesAndTransportParserImpl implements FullNameAndLikesAndTransportParser {//implements BiFunction<String, FullNameOrLikesOrTransportSelector, FullNameOrLikesOrTransportContainer> {
 
-    private final FullNameOrTransportParserInterface fullNameOrTransportParser;
-    private final LikesParserInterface likesParser;
+    private final FullNameOrTransportParser fullNameOrTransportParser;
+    private final LikesParser likesParser;
 
     public FullNameAndLikesAndTransportParserImpl(
-            FullNameOrTransportParserInterface fullNameOrTransportParser,
-            LikesParserInterface likesParser
+            FullNameOrTransportParser fullNameOrTransportParser,
+            LikesParser likesParser
     ) {
         this.fullNameOrTransportParser = fullNameOrTransportParser;
         this.likesParser = likesParser;

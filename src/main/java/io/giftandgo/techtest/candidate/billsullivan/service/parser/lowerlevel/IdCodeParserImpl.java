@@ -11,7 +11,7 @@ import java.util.function.Predicate;
 import static io.giftandgo.techtest.candidate.billsullivan.utils.FunctionalUtilLibrary.STRING_NULL_OR_BLANK;
 
 @Component
-public class IdCodeParserImpl implements IdCodeParserInterface {
+public class IdCodeParserImpl implements IdCodeParser {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 

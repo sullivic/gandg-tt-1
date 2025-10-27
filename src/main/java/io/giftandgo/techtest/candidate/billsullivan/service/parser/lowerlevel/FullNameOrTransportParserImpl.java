@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.function.BiFunction;
 
 @Component
-public class FullNameOrTransportParserImpl implements FullNameOrTransportParserInterface {
+public class FullNameOrTransportParserImpl implements FullNameOrTransportParser {
 
     private final BiFunction<String, Integer, Either<Exception, Optional<String[]>>> stringArrayValidator;
 

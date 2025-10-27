@@ -21,7 +21,7 @@ public class MultipleLineProcessorServiceTest {
     @Mock
     private SingleLineProcessorServiceImpl singleLineProcessorService;
 
-    private MultipleLineProcessorServiceInterface multipleLineProcessorService;
+    private MultipleLineProcessorService multipleLineProcessorService;
 
     private static final String INVALID_UUID_FORMAT = "18148426-89e1-11ee-b9d1-0242ac1200022222222|1X1D14|John Smith|Likes Apricots|Rides A Bike|6.2|12.1";
     private static final String VALID_UUID_FORMAT = "18148426-89e1-11ee-b9d1-0242ac120002|1X1D14|John Smith|Likes Apricots|Rides A Bike|6.2|12.1";

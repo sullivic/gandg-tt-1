@@ -2,9 +2,8 @@ package io.giftandgo.techtest.candidate.billsullivan.controller;
 
 import io.giftandgo.techtest.candidate.billsullivan.controller.converter.ListOfFileServiceDtoToString;
 import io.giftandgo.techtest.candidate.billsullivan.controller.dto.RequestParams;
-import io.giftandgo.techtest.candidate.billsullivan.database.AuditDatabaseServiceInterface;
-import io.giftandgo.techtest.candidate.billsullivan.facade.CsvFileProcessorFacadeImpl;
-import io.giftandgo.techtest.candidate.billsullivan.facade.CsvFileProcessorFacadeInterface;
+import io.giftandgo.techtest.candidate.billsullivan.database.AuditDatabaseService2;
+import io.giftandgo.techtest.candidate.billsullivan.facade.CsvFileProcessorFacade;
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
 import io.vavr.control.Either;
@@ -33,13 +32,13 @@ public class CsvFileProcessorController {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
-    private final CsvFileProcessorFacadeInterface csvFileProcessorFacade;
-    private final AuditDatabaseServiceInterface auditDatabaseService;
+    private final CsvFileProcessorFacade csvFileProcessorFacade;
+    private final AuditDatabaseService2 auditDatabaseService;
     private final Function<List<OutputFileServiceDto>, String> listOfFileServiceDtoToString = new ListOfFileServiceDtoToString();
 
     public CsvFileProcessorController(
-            CsvFileProcessorFacadeInterface csvFileProcessorFacade,
-            AuditDatabaseServiceInterface auditDatabaseService
+            CsvFileProcessorFacade csvFileProcessorFacade,
+            AuditDatabaseService2 auditDatabaseService
     ) {
         this.csvFileProcessorFacade = csvFileProcessorFacade;
         this.auditDatabaseService = auditDatabaseService;
@@ -49,7 +48,7 @@ public class CsvFileProcessorController {
 //    class RequestParamDto {};
 //    private ResponseEntity<?> xyz(long httpRequestStartedAt, String requestUri, String requestIpAddress) {
 
-    private final BiFunction<RequestParams, AuditDatabaseServiceInterface, ResponseEntity<?>> allLinesOfFileAreEmpty = (requestParams, auditDatabaseService) -> {
+    private final BiFunction<RequestParams, AuditDatabaseService2, ResponseEntity<?>> allLinesOfFileAreEmpty = (requestParams, auditDatabaseService) -> {
 
         long httpRequestStartedAt = requestParams.getHttpRequestStartedAt();
         String requestUri = requestParams.getRequestUri();

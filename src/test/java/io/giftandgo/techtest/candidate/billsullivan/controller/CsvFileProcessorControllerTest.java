@@ -39,7 +39,7 @@ public class CsvFileProcessorControllerTest {
     private static final String API_RESPONSE_STATUS_SUCCESS = "success";
     private static final String FAKE_AWS_DATA_CENTRE_PROVIDER_CONST = "AWWS";
     private static final String REAL_AWS_DATA_CENTRE_PROVIDER_CONST = "AWS";
-    private static final String FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3 = "/json/%s?fields=status,message,countryCode,hosting,as,org,isp";
+    private static final String FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS = "/json/%s?fields=status,message,countryCode,hosting,as,org,isp";
 
     private final String END_OF_LINE = "\n";
     private final String FILENAME_TO_BE_UPLOADED = "file-being-uploaded";
@@ -79,7 +79,7 @@ public class CsvFileProcessorControllerTest {
         MockMultipartFile mockMultipartFile = POPULATE_MOCK_MULTIPART_FILE_SUCCEED.get();
 
         IpApiResponse ipApiResponseWireMock = POPULATE_IP_API_RESPONSE_IN_CONTROLLER_INT_TEST.get();
-        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS)))
+        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS)))
                 .willReturn(aResponse()
                         .withStatus(200)
                         .withBody(objectMapper.writeValueAsString(ipApiResponseWireMock))));
@@ -99,7 +99,7 @@ public class CsvFileProcessorControllerTest {
 
         assertThat(respSuccessful).isEqualTo(downloadedText);
 
-        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS))));
+        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
     }
 
     @Test
@@ -109,7 +109,7 @@ public class CsvFileProcessorControllerTest {
         mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
         MockMultipartFile mockMultipartFile = POPULATE_MOCK_MULTIPART_FILE_INVALIDATE.get();
 
-        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS)))
+        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS)))
                 .willReturn(aResponse()
                         .withStatus(200)
                         .withBody("{\"key\":\"key1\",\"status\":\"fail\"}")));
@@ -118,7 +118,7 @@ public class CsvFileProcessorControllerTest {
             mockMvc.perform(multipart(MY_APP_UPLOAD_TO_THIS_ENDPOINT).file(mockMultipartFile))
                     .andExpect(status().isBadRequest());
 
-        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS))));
+        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
 //                .willReturn(aResponse()
 //                        .withStatus(200)
 //                        .withBody("{\"key\":\"key1\",\"status\":\"fail\"}")));
@@ -132,14 +132,14 @@ public class CsvFileProcessorControllerTest {
         mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
         MockMultipartFile mockMultipartFile = POPULATE_MOCK_MULTIPART_FILE_SUCCEED.get();
 
-        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS)))
+        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS)))
                 .willReturn(aResponse()
                         .withStatus(400)));
         // when+then
                 mockMvc.perform(multipart(MY_APP_UPLOAD_TO_THIS_ENDPOINT).file(mockMultipartFile))
                         .andExpect(status().isBadRequest());
 
-        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS))));
+        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
 //                .willReturn(aResponse()
 //                        .withStatus(400)));
     }
@@ -151,14 +151,14 @@ public class CsvFileProcessorControllerTest {
         mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
         MockMultipartFile mockMultipartFile = POPULATE_MOCK_MULTIPART_FILE_SUCCEED.get();
 
-        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS)))
+        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS)))
                 .willReturn(aResponse()
                         .withStatus(401)));
         // when+then
                 mockMvc.perform(multipart(MY_APP_UPLOAD_TO_THIS_ENDPOINT).file(mockMultipartFile))
                         .andExpect(status().isBadRequest());
 
-        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS))));
+        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
 //                .willReturn(aResponse()
 //                        .withStatus(401)));
     }
@@ -170,14 +170,14 @@ public class CsvFileProcessorControllerTest {
         mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
         MockMultipartFile mockMultipartFile = POPULATE_MOCK_MULTIPART_FILE_SUCCEED.get();
 
-        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS)))
+        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS)))
                 .willReturn(aResponse()
                         .withStatus(403)));
         // when+then
                 mockMvc.perform(multipart(MY_APP_UPLOAD_TO_THIS_ENDPOINT).file(mockMultipartFile))
                         .andExpect(status().isBadRequest());
 
-        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS))));
+        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
 //                .willReturn(aResponse()
 //                        .withStatus(403)));
     }
@@ -189,14 +189,14 @@ public class CsvFileProcessorControllerTest {
         mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
         MockMultipartFile mockMultipartFile = POPULATE_MOCK_MULTIPART_FILE_SUCCEED.get();
 
-        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS)))
+        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS)))
                 .willReturn(aResponse()
                         .withStatus(404)));
         // when+then
                 mockMvc.perform(multipart(MY_APP_UPLOAD_TO_THIS_ENDPOINT).file(mockMultipartFile))
                         .andExpect(status().isBadRequest());
 
-        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS))));
+        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
 //                .willReturn(aResponse()
 //                        .withStatus(404)));
     }
@@ -208,14 +208,14 @@ public class CsvFileProcessorControllerTest {
         mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
         MockMultipartFile mockMultipartFile = POPULATE_MOCK_MULTIPART_FILE_SUCCEED.get();
 
-        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS)))
+        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS)))
                 .willReturn(aResponse()
                         .withStatus(500)));
         // when+then
                 mockMvc.perform(multipart(MY_APP_UPLOAD_TO_THIS_ENDPOINT).file(mockMultipartFile))
                         .andExpect(status().isBadRequest());
 
-        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS))));
+        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
 //                .willReturn(aResponse()
 //                        .withStatus(500)));
     }
@@ -228,7 +228,7 @@ public class CsvFileProcessorControllerTest {
         MockMultipartFile mockMultipartFile = POPULATE_MOCK_MULTIPART_FILE_SUCCEED.get();
 
         IpApiResponse ipApiResponseWireMock = POPULATE_UP_API_RESPONSE_IN_CONTROLLER_WITH_CHINA_COUNTRY_CODE_INT_TEST.get();
-        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS)))
+        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS)))
                 .willReturn(aResponse()
                         .withStatus(200)
                         .withBody(objectMapper.writeValueAsString(ipApiResponseWireMock))));
@@ -236,7 +236,7 @@ public class CsvFileProcessorControllerTest {
                 mockMvc.perform(multipart(MY_APP_UPLOAD_TO_THIS_ENDPOINT).file(mockMultipartFile))
                         .andExpect(status().isForbidden());
 
-        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS))));
+        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
 //                .willReturn(aResponse()
 //                        .withStatus(200)
 //                        .withBody(objectMapper.writeValueAsString(ipApiResponseWireMock))));
@@ -250,7 +250,7 @@ public class CsvFileProcessorControllerTest {
         MockMultipartFile mockMultipartFile = POPULATE_MOCK_MULTIPART_FILE_SUCCEED.get();
 
         IpApiResponse ipApiResponseWireMock = POPULATE_IP_API_RESPONSE_IN_CONTROLLER_WITH_DATA_PROVIDER_AWS_INT_TEST.get();
-        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS)))
+        stubFor(get(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS)))
                 .willReturn(aResponse()
                         .withStatus(200)
                         .withBody(objectMapper.writeValueAsString(ipApiResponseWireMock))));
@@ -258,7 +258,7 @@ public class CsvFileProcessorControllerTest {
                 mockMvc.perform(multipart(MY_APP_UPLOAD_TO_THIS_ENDPOINT).file(mockMultipartFile))
                         .andExpect(status().isForbidden());
 
-        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS_3, VALID_AND_WELL_FORMED_IP_ADDRESS))));
+        verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
 //                .willReturn(aResponse()
 //                        .withStatus(200)
 //                        .withBody(objectMapper.writeValueAsString(ipApiResponseWireMock))));

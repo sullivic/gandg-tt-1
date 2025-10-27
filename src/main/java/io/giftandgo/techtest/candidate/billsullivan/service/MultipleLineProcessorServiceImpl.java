@@ -1,19 +1,19 @@
 package io.giftandgo.techtest.candidate.billsullivan.service;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
-import io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor.SingleLineProcessorServiceInterface;
+import io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor.SingleLineProcessorService;
 import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
 @Component
-public class MultipleLineProcessorServiceImpl implements MultipleLineProcessorServiceInterface {
+public class MultipleLineProcessorServiceImpl implements MultipleLineProcessorService {
 
-    private final SingleLineProcessorServiceInterface singleLineProcessorService;
+    private final SingleLineProcessorService singleLineProcessorService;
 
     public MultipleLineProcessorServiceImpl(
-            SingleLineProcessorServiceInterface singleLineProcessorService
+            SingleLineProcessorService singleLineProcessorService
     ) {
         this.singleLineProcessorService = singleLineProcessorService;
     }

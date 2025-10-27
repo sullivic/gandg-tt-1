@@ -4,7 +4,7 @@ import io.giftandgo.techtest.candidate.billsullivan.service.exception.Validation
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.FullNameOrLikesOrTransportSelector;
 import io.vavr.control.Either;
 
-public interface FullNameAndLikesAndTransportParserInterface {
+public interface FullNameAndLikesAndTransportParser {
 
     Either<Boolean, String> processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector fullNameOrLikesOrTransportSelector, String fullNameOrLikesOrTransport) throws ValidationFailedException;
 }
