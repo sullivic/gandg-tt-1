@@ -15,7 +15,7 @@ import java.time.ZonedDateTime;
 import java.util.Optional;
 
 @Service
-public class AuditDatabaseServiceImpl implements AuditDatabaseService2 {
+public class AuditDatabaseServiceImpl implements AuditDatabaseService {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 

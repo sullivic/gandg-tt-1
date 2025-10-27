@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 
 import java.util.Optional;
 
-public interface AuditDatabaseService2 {
+public interface AuditDatabaseService {
 
     // NOTE: if all went successfully, then Optional.empty() is returned,
     // NOTE: if error occurred, then we put it into the Optional.

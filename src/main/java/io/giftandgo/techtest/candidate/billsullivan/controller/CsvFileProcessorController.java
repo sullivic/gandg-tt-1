@@ -2,7 +2,7 @@ package io.giftandgo.techtest.candidate.billsullivan.controller;
 
 import io.giftandgo.techtest.candidate.billsullivan.controller.converter.ListOfFileServiceDtoToString;
 import io.giftandgo.techtest.candidate.billsullivan.controller.dto.RequestParams;
-import io.giftandgo.techtest.candidate.billsullivan.database.AuditDatabaseService2;
+import io.giftandgo.techtest.candidate.billsullivan.database.AuditDatabaseService;
 import io.giftandgo.techtest.candidate.billsullivan.facade.CsvFileProcessorFacade;
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
@@ -33,12 +33,12 @@ public class CsvFileProcessorController {
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
     private final CsvFileProcessorFacade csvFileProcessorFacade;
-    private final AuditDatabaseService2 auditDatabaseService;
+    private final AuditDatabaseService auditDatabaseService;
     private final Function<List<OutputFileServiceDto>, String> listOfFileServiceDtoToString = new ListOfFileServiceDtoToString();
 
     public CsvFileProcessorController(
             CsvFileProcessorFacade csvFileProcessorFacade,
-            AuditDatabaseService2 auditDatabaseService
+            AuditDatabaseService auditDatabaseService
     ) {
         this.csvFileProcessorFacade = csvFileProcessorFacade;
         this.auditDatabaseService = auditDatabaseService;
@@ -48,7 +48,7 @@ public class CsvFileProcessorController {
 //    class RequestParamDto {};
 //    private ResponseEntity<?> xyz(long httpRequestStartedAt, String requestUri, String requestIpAddress) {
 
-    private final BiFunction<RequestParams, AuditDatabaseService2, ResponseEntity<?>> allLinesOfFileAreEmpty = (requestParams, auditDatabaseService) -> {
+    private final BiFunction<RequestParams, AuditDatabaseService, ResponseEntity<?>> allLinesOfFileAreEmpty = (requestParams, auditDatabaseService) -> {
 
         long httpRequestStartedAt = requestParams.getHttpRequestStartedAt();
         String requestUri = requestParams.getRequestUri();
