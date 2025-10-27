@@ -7,11 +7,11 @@ import io.vavr.control.Either;
 import org.springframework.stereotype.Component;
 
 @Component
-public class TopAndAverageSpeedParser implements TopAndAverageSpeedParserInterface {
+public class TopAndAverageSpeedParserImpl implements TopAndAverageSpeedParserInterface {
 
     private final AverageSpeedOrTopSpeedParserInterface averageSpeedOrTopSpeedParser;
 
-    public TopAndAverageSpeedParser(AverageSpeedOrTopSpeedParserInterface averageSpeedOrTopSpeedParser) {
+    public TopAndAverageSpeedParserImpl(AverageSpeedOrTopSpeedParserInterface averageSpeedOrTopSpeedParser) {
         this.averageSpeedOrTopSpeedParser = averageSpeedOrTopSpeedParser;
     }
 

@@ -2,7 +2,7 @@ package io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
-import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.IdCodeParser;
+import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.IdCodeParserImpl;
 import io.giftandgo.techtest.candidate.billsullivan.service.parser.userlevel.*;
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.FullNameOrLikesOrTransportSelector;
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.TopOrAverageSpeedSelector;
@@ -27,19 +27,19 @@ import static org.mockito.Mockito.verify;
 public class SingleLineProcessorServiceTest {
 
     @Mock
-    private TopAndAverageSpeedParser topAndAverageSpeedParser;
+    private TopAndAverageSpeedParserImpl topAndAverageSpeedParser;
     @Mock
-    private FullNameAndLikesAndTransportParser fullNameAndLikesAndTransportParser;
+    private FullNameAndLikesAndTransportParserImpl fullNameAndLikesAndTransportParser;
     @Mock
-    private UuidParser uuidParser;
+    private UuidParserImpl uuidParser;
     @Mock
-    private IdCodeParser idCodeParser;
+    private IdCodeParserImpl idCodeParser;
 
-    private SingleLineProcessorService singleLineProcessorService;
+    private SingleLineProcessorServiceInterface singleLineProcessorService;
 
     @BeforeEach
     public void setup() {
-        singleLineProcessorService = new SingleLineProcessorService(topAndAverageSpeedParser, fullNameAndLikesAndTransportParser, uuidParser, idCodeParser);
+        singleLineProcessorService = new SingleLineProcessorServiceImpl(topAndAverageSpeedParser, fullNameAndLikesAndTransportParser, uuidParser, idCodeParser);
     }
 
     @ParameterizedTest

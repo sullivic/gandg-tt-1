@@ -18,7 +18,7 @@ import java.util.function.*;
 import static io.giftandgo.techtest.candidate.billsullivan.utils.FunctionalUtilLibrary.STRING_NULL_OR_BLANK;
 
 @Component
-public class SingleLineProcessorService implements SingleLineProcessorServiceInterface {
+public class SingleLineProcessorServiceImpl implements SingleLineProcessorServiceInterface {
 
     private final BiPredicate<String[], Integer> oneLineOuterFormatValidator = new OneLineOuterFormatValidator();
 
@@ -31,10 +31,10 @@ public class SingleLineProcessorService implements SingleLineProcessorServiceInt
 
     private final BiFunction<String, String, String[]> stringSplitterUtil = new StringSplitterUtil();
 
-    public SingleLineProcessorService(TopAndAverageSpeedParserInterface topAndAverageSpeedParser,
-                                      FullNameAndLikesAndTransportParserInterface fullNameAndLikesAndTransportParser,
-                                      UuidParserInterface uuidParser,
-                                      IdCodeParserInterface idCodeParser) {
+    public SingleLineProcessorServiceImpl(TopAndAverageSpeedParserInterface topAndAverageSpeedParser,
+                                          FullNameAndLikesAndTransportParserInterface fullNameAndLikesAndTransportParser,
+                                          UuidParserInterface uuidParser,
+                                          IdCodeParserInterface idCodeParser) {
         this.uuidParser = uuidParser;
         this.idCodeParser = idCodeParser;
         this.topAndAverageSpeedParser = topAndAverageSpeedParser;

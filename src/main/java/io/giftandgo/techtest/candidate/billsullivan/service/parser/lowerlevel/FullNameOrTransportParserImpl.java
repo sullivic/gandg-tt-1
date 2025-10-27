@@ -9,14 +9,14 @@ import java.util.Optional;
 import java.util.function.BiFunction;
 
 @Component
-public class FullNameOrTransportParser implements FullNameOrTransportParserInterface {
+public class FullNameOrTransportParserImpl implements FullNameOrTransportParserInterface {
 
     private final BiFunction<String, Integer, Either<Exception, Optional<String[]>>> stringArrayValidator;
 
     private final int requiredNumElementsForFullName;
     private final int requiredNumElementsForTransport;
 
-    public FullNameOrTransportParser(
+    public FullNameOrTransportParserImpl(
             @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.regexpattern}") String stringArrayRegExPatternForDelimiter,
             @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.fullname}") int requiredNumElementsForFullName,
             @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.transport}") int requiredNumElementsForTransport) {

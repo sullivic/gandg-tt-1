@@ -9,13 +9,13 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
-public class LikesParser implements LikesParserInterface {
+public class LikesParserImpl implements LikesParserInterface {
 
     private final BiFunction<String, Integer, Either<Exception, Optional<String[]>>> stringArrayValidator;
 
     private final int requiredNumElements;
 
-    public LikesParser(
+    public LikesParserImpl(
             @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.likesparser.regexpattern}") String regExPatternForDelimiter,
             @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.likesparser.elementsaftersplitting}") int requiredNumElements) {
         this.stringArrayValidator = new StringArrayValidator(regExPatternForDelimiter);

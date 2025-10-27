@@ -1,7 +1,7 @@
 package io.giftandgo.techtest.candidate.billsullivan.service.parser.userlevel;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
-import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.AverageSpeedOrTopSpeedParser;
+import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.AverageSpeedOrTopSpeedParserImpl;
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.TopOrAverageSpeedSelector;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,13 +21,13 @@ import static org.mockito.Mockito.verify;
 public class TopAndAverageSpeedParserTest {
 
     @Mock
-    private AverageSpeedOrTopSpeedParser averageSpeedOrTopSpeedParser;
+    private AverageSpeedOrTopSpeedParserImpl averageSpeedOrTopSpeedParser;
 
     private TopAndAverageSpeedParserInterface TOP_AND_AVERAGE_SPEED_PARSER;
 
     @BeforeEach
     public void setup() {
-        TOP_AND_AVERAGE_SPEED_PARSER = new TopAndAverageSpeedParser(averageSpeedOrTopSpeedParser);
+        TOP_AND_AVERAGE_SPEED_PARSER = new TopAndAverageSpeedParserImpl(averageSpeedOrTopSpeedParser);
     }
 
     @ParameterizedTest

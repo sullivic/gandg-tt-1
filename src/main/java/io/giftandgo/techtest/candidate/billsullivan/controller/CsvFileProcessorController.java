@@ -3,7 +3,8 @@ package io.giftandgo.techtest.candidate.billsullivan.controller;
 import io.giftandgo.techtest.candidate.billsullivan.controller.converter.ListOfFileServiceDtoToString;
 import io.giftandgo.techtest.candidate.billsullivan.controller.dto.RequestParams;
 import io.giftandgo.techtest.candidate.billsullivan.database.AuditDatabaseServiceInterface;
-import io.giftandgo.techtest.candidate.billsullivan.facade.CsvFileProcessorFacade;
+import io.giftandgo.techtest.candidate.billsullivan.facade.CsvFileProcessorFacadeImpl;
+import io.giftandgo.techtest.candidate.billsullivan.facade.CsvFileProcessorFacadeInterface;
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
 import io.vavr.control.Either;
@@ -32,12 +33,12 @@ public class CsvFileProcessorController {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
-    private final CsvFileProcessorFacade csvFileProcessorFacade;
+    private final CsvFileProcessorFacadeInterface csvFileProcessorFacade;
     private final AuditDatabaseServiceInterface auditDatabaseService;
     private final Function<List<OutputFileServiceDto>, String> listOfFileServiceDtoToString = new ListOfFileServiceDtoToString();
 
     public CsvFileProcessorController(
-            CsvFileProcessorFacade csvFileProcessorFacade,
+            CsvFileProcessorFacadeInterface csvFileProcessorFacade,
             AuditDatabaseServiceInterface auditDatabaseService
     ) {
         this.csvFileProcessorFacade = csvFileProcessorFacade;

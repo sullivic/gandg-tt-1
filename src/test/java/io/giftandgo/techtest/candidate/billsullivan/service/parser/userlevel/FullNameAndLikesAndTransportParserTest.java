@@ -1,8 +1,8 @@
 package io.giftandgo.techtest.candidate.billsullivan.service.parser.userlevel;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
-import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.FullNameOrTransportParser;
-import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.LikesParser;
+import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.FullNameOrTransportParserImpl;
+import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.LikesParserImpl;
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.FullNameOrLikesOrTransportSelector;
 import io.vavr.control.Either;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,15 +22,15 @@ import static org.mockito.Mockito.verify;
 public class FullNameAndLikesAndTransportParserTest {
 
     @Mock
-    private FullNameOrTransportParser fullNameOrTransportParser;
+    private FullNameOrTransportParserImpl fullNameOrTransportParser;
     @Mock
-    private LikesParser likesParser;
+    private LikesParserImpl likesParser;
 
-    private FullNameAndLikesAndTransportParser FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER;
+    private FullNameAndLikesAndTransportParserInterface FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER;
 
     @BeforeEach
     public void setup() {
-        FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER = new FullNameAndLikesAndTransportParser(fullNameOrTransportParser, likesParser);
+        FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER = new FullNameAndLikesAndTransportParserImpl(fullNameOrTransportParser, likesParser);
     }
 
     @ParameterizedTest

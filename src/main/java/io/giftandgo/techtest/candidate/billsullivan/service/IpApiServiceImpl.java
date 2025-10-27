@@ -12,7 +12,7 @@ import java.util.function.Predicate;
 import org.springframework.beans.factory.annotation.Value;
 
 @Component
-public class IpApiService implements IpApiServiceInterface {
+public class IpApiServiceImpl implements IpApiServiceInterface {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
@@ -20,9 +20,9 @@ public class IpApiService implements IpApiServiceInterface {
     private final List<String> listOfBannedDataCentreProviders;
     private final IpApiClient ipApiClient;
 
-    public IpApiService(IpApiClient ipApiClient,
-                        @Value("${spring.giftandgo.ipapi.service.ipapiservice.banned-country-codes}") List<String> bannedCountryCodes,
-                        @Value("${spring.giftandgo.ipapi.service.ipapiservice.data-centre-providers}") List<String> bannedDataCentreProviders
+    public IpApiServiceImpl(IpApiClient ipApiClient,
+                            @Value("${spring.giftandgo.ipapi.service.ipapiservice.banned-country-codes}") List<String> bannedCountryCodes,
+                            @Value("${spring.giftandgo.ipapi.service.ipapiservice.data-centre-providers}") List<String> bannedDataCentreProviders
     ) {
         this.ipApiClient = ipApiClient;
         this.listOfBannedCountryCodes = bannedCountryCodes;

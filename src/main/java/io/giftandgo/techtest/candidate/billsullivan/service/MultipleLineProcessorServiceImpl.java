@@ -8,11 +8,11 @@ import java.util.Optional;
 import java.util.function.Predicate;
 
 @Component
-public class MultipleLineProcessorService implements MultipleLineProcessorServiceInterface {
+public class MultipleLineProcessorServiceImpl implements MultipleLineProcessorServiceInterface {
 
     private final SingleLineProcessorServiceInterface singleLineProcessorService;
 
-    public MultipleLineProcessorService(
+    public MultipleLineProcessorServiceImpl(
             SingleLineProcessorServiceInterface singleLineProcessorService
     ) {
         this.singleLineProcessorService = singleLineProcessorService;

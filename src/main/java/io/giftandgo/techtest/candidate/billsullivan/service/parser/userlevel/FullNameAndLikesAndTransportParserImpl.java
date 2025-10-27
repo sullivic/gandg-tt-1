@@ -8,12 +8,12 @@ import io.vavr.control.Either;
 import org.springframework.stereotype.Component;
 
 @Component
-public class FullNameAndLikesAndTransportParser implements FullNameAndLikesAndTransportParserInterface {//implements BiFunction<String, FullNameOrLikesOrTransportSelector, FullNameOrLikesOrTransportContainer> {
+public class FullNameAndLikesAndTransportParserImpl implements FullNameAndLikesAndTransportParserInterface {//implements BiFunction<String, FullNameOrLikesOrTransportSelector, FullNameOrLikesOrTransportContainer> {
 
     private final FullNameOrTransportParserInterface fullNameOrTransportParser;
     private final LikesParserInterface likesParser;
 
-    public FullNameAndLikesAndTransportParser(
+    public FullNameAndLikesAndTransportParserImpl(
             FullNameOrTransportParserInterface fullNameOrTransportParser,
             LikesParserInterface likesParser
     ) {

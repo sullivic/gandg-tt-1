@@ -2,8 +2,8 @@ package io.giftandgo.techtest.candidate.billsullivan.facade;
 
 import io.giftandgo.techtest.candidate.billsullivan.client.exceptions.MyAppR4jException;
 import io.giftandgo.techtest.candidate.billsullivan.client.httpresponse.IpApiResponse;
-import io.giftandgo.techtest.candidate.billsullivan.service.IpApiService;
-import io.giftandgo.techtest.candidate.billsullivan.service.MultipleLineProcessorService;
+import io.giftandgo.techtest.candidate.billsullivan.service.IpApiServiceImpl;
+import io.giftandgo.techtest.candidate.billsullivan.service.MultipleLineProcessorServiceImpl;
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
 import io.vavr.control.Either;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,15 +26,15 @@ import static org.mockito.Mockito.verify;
 public class CsvFileProcessorFacadeTest {
 
     @Mock
-    private IpApiService ipApiService;
+    private IpApiServiceImpl ipApiService;
     @Mock
-    private MultipleLineProcessorService multipleLineProcessorService;
+    private MultipleLineProcessorServiceImpl multipleLineProcessorService;
 
     private CsvFileProcessorFacadeInterface csvFileProcessorFacade;
 
     @BeforeEach
     public void setup() {
-        csvFileProcessorFacade = new CsvFileProcessorFacade(ipApiService, multipleLineProcessorService);
+        csvFileProcessorFacade = new CsvFileProcessorFacadeImpl(ipApiService, multipleLineProcessorService);
     }
 
     private static final Supplier<IpApiResponse> POPULATE_AWS_UK_API_RESPONSE = () ->

@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class AverageSpeedOrTopSpeedParserTest {
 
-    private static final AverageSpeedOrTopSpeedParserInterface AVERAGE_SPEED_OR_TOP_PARSER = new AverageSpeedOrTopSpeedParser();
+    private static final AverageSpeedOrTopSpeedParserInterface AVERAGE_SPEED_OR_TOP_PARSER = new AverageSpeedOrTopSpeedParserImpl();
 
     @ParameterizedTest
     @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """

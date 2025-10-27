@@ -1,7 +1,7 @@
 package io.giftandgo.techtest.candidate.billsullivan.service;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
-import io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor.SingleLineProcessorService;
+import io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor.SingleLineProcessorServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -19,7 +19,7 @@ import static org.mockito.Mockito.verify;
 public class MultipleLineProcessorServiceTest {
 
     @Mock
-    private SingleLineProcessorService singleLineProcessorService;
+    private SingleLineProcessorServiceImpl singleLineProcessorService;
 
     private MultipleLineProcessorServiceInterface multipleLineProcessorService;
 
@@ -29,7 +29,7 @@ public class MultipleLineProcessorServiceTest {
 
     @BeforeEach
     public void setup() {
-        multipleLineProcessorService = new MultipleLineProcessorService(singleLineProcessorService);
+        multipleLineProcessorService = new MultipleLineProcessorServiceImpl(singleLineProcessorService);
     }
 
     @Test

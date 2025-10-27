@@ -1,8 +1,8 @@
 package io.giftandgo.techtest.candidate.billsullivan.facade;
 
 import io.giftandgo.techtest.candidate.billsullivan.client.httpresponse.IpApiResponse;
-import io.giftandgo.techtest.candidate.billsullivan.service.IpApiService;
-import io.giftandgo.techtest.candidate.billsullivan.service.MultipleLineProcessorService;
+import io.giftandgo.techtest.candidate.billsullivan.service.IpApiServiceInterface;
+import io.giftandgo.techtest.candidate.billsullivan.service.MultipleLineProcessorServiceInterface;
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
 import io.vavr.control.Either;
 import org.springframework.stereotype.Component;
@@ -10,14 +10,14 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
-public class CsvFileProcessorFacade implements CsvFileProcessorFacadeInterface {
+public class CsvFileProcessorFacadeImpl implements CsvFileProcessorFacadeInterface {
 
-    private final IpApiService ipApiService;
-    private final MultipleLineProcessorService multipleLineProcessorService;
+    private final IpApiServiceInterface ipApiService;
+    private final MultipleLineProcessorServiceInterface multipleLineProcessorService;
 
-    public CsvFileProcessorFacade(
-            IpApiService ipApiService,
-            MultipleLineProcessorService multipleLineProcessorService) {
+    public CsvFileProcessorFacadeImpl(
+            IpApiServiceInterface ipApiService,
+            MultipleLineProcessorServiceInterface multipleLineProcessorService) {
         this.ipApiService = ipApiService;
         this.multipleLineProcessorService = multipleLineProcessorService;
     }

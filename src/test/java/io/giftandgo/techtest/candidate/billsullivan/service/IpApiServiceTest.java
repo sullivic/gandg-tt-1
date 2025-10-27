@@ -25,11 +25,11 @@ public class IpApiServiceTest {
     @Mock
     private IpApiClientImpl ipApiClient;
 
-    private IpApiService ipApiService;
+    private IpApiServiceInterface ipApiService;
 
     @BeforeEach
     public void setup() {
-        this.ipApiService = new IpApiService(ipApiClient, List.of("ES","CN","US"), List.of("AWS","GCP","Azure"));
+        this.ipApiService = new IpApiServiceImpl(ipApiClient, List.of("ES","CN","US"), List.of("AWS","GCP","Azure"));
     }
 
     @Test

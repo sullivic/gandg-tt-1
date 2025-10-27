@@ -8,7 +8,7 @@ import static org.assertj.core.api.Assertions.*;
 
 public class IdCodeParserTest {
 
-    private static final IdCodeParser ID_CODE_PARSER = new IdCodeParser("\\d[A-Z]\\d[A-z]\\d\\d", 6);
+    private static final IdCodeParserInterface ID_CODE_PARSER = new IdCodeParserImpl("\\d[A-Z]\\d[A-z]\\d\\d", 6);
 
     @ParameterizedTest
     @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """

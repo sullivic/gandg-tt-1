@@ -11,7 +11,7 @@ import java.util.function.Predicate;
 import static io.giftandgo.techtest.candidate.billsullivan.utils.FunctionalUtilLibrary.STRING_NULL_OR_BLANK;
 
 @Component
-public class IdCodeParser implements IdCodeParserInterface {
+public class IdCodeParserImpl implements IdCodeParserInterface {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
@@ -19,7 +19,7 @@ public class IdCodeParser implements IdCodeParserInterface {
     private final int idCodeFixedLength;
     private final Predicate<String> stringMatchesRegexUtil;
 
-    public IdCodeParser(
+    public IdCodeParserImpl(
             @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.idcodeparser.regex}") String regex,
             @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.idcodeparser.idcodefixedlength}") int idCodeFixedLength
     ) {

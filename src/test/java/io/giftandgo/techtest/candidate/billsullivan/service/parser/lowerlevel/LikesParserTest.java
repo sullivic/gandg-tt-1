@@ -8,7 +8,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class LikesParserTest {
 
-    private final LikesParser likesParser = new LikesParser(" ", 2);
+    private final LikesParserInterface likesParser = new LikesParserImpl(" ", 2);
 
     @ParameterizedTest
     @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """

@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.function.Function;
 
 @Component
-public class AverageSpeedOrTopSpeedParser implements AverageSpeedOrTopSpeedParserInterface {
+public class AverageSpeedOrTopSpeedParserImpl implements AverageSpeedOrTopSpeedParserInterface {
 
     private static final Function<String, Either<Exception, Optional<Float>>> FLOAT_VALIDATOR = new FloatValidator();
 
