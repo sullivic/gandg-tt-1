@@ -12,7 +12,6 @@ public class AverageSpeedOrTopSpeedParser implements AverageSpeedOrTopSpeedParse
 
     private static final Function<String, Either<Exception, Optional<Float>>> FLOAT_VALIDATOR = new FloatValidator();
 
-
     // NOTE: Point to discuss - Is it a good pattern to have a re-usable function that throws?
     @Override
     public boolean processAverageSpeed(String averageSpeed) throws ValidationFailedException {
@@ -21,11 +20,12 @@ public class AverageSpeedOrTopSpeedParser implements AverageSpeedOrTopSpeedParse
         if (returnAverageSpeedFloatEither.isLeft()) {
             throw new ValidationFailedException(returnAverageSpeedFloatEither.getLeft());
         } else {
-            if (returnAverageSpeedFloatEither.get().isEmpty()) {
-                return false;
-            } else {
-                return true;
-            }
+            return returnAverageSpeedFloatEither.get().isPresent();
+//            if (returnAverageSpeedFloatEither.get().isEmpty()) {
+//                return false;
+//            } else {
+//                return true;
+//            }
         }
     }
 

@@ -13,22 +13,22 @@ public class FullNameOrTransportParser implements FullNameOrTransportParserInter
 
     private final BiFunction<String, Integer, Either<Exception, Optional<String[]>>> stringArrayValidator;
 
-    private final int requiredNumberOfElementsAfterSplittingForFullName;
-    private final int requiredNumberOfElementsAfterSplittingForTransport;
+    private final int requiredNumElementsForFullName;
+    private final int requiredNumElementsForTransport;
 
     public FullNameOrTransportParser(
             @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.regexpattern}") String stringArrayRegExPatternForDelimiter,
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.fullname}") int requiredNumberOfElementsAfterSplittingForFullName,
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.transport}") int requiredNumberOfElementsAfterSplittingForTransport) {
+            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.fullname}") int requiredNumElementsForFullName,
+            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.transport}") int requiredNumElementsForTransport) {
         this.stringArrayValidator = new StringArrayValidator(stringArrayRegExPatternForDelimiter);
-        this.requiredNumberOfElementsAfterSplittingForFullName = requiredNumberOfElementsAfterSplittingForFullName;
-        this.requiredNumberOfElementsAfterSplittingForTransport = requiredNumberOfElementsAfterSplittingForTransport;
+        this.requiredNumElementsForFullName = requiredNumElementsForFullName;
+        this.requiredNumElementsForTransport = requiredNumElementsForTransport;
     }
 
     // NOTE: Point to discuss - Is it a good pattern to have a re-usable function that throws?
     @Override
     public String processFullName(String fullName) {
-        Either<Exception, Optional<String[]>> returnFullNameOrTransportEither = stringArrayValidator.apply(fullName, requiredNumberOfElementsAfterSplittingForFullName);
+        Either<Exception, Optional<String[]>> returnFullNameOrTransportEither = stringArrayValidator.apply(fullName, requiredNumElementsForFullName);
 
         if (returnFullNameOrTransportEither.isLeft()) {
             throw new ValidationFailedException(returnFullNameOrTransportEither.getLeft());
@@ -44,7 +44,7 @@ public class FullNameOrTransportParser implements FullNameOrTransportParserInter
     // NOTE: Point to discuss - Is it a good pattern to have a re-usable function that throws?
     @Override
     public String processTransport(String transport) {
-        Either<Exception, Optional<String[]>> returnFullNameOrTransportEither = stringArrayValidator.apply(transport, requiredNumberOfElementsAfterSplittingForTransport);
+        Either<Exception, Optional<String[]>> returnFullNameOrTransportEither = stringArrayValidator.apply(transport, requiredNumElementsForTransport);
 
         if (returnFullNameOrTransportEither.isLeft()) {
             throw new ValidationFailedException(returnFullNameOrTransportEither.getLeft());

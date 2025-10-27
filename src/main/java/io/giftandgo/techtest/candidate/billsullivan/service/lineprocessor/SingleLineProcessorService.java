@@ -32,13 +32,13 @@ public class SingleLineProcessorService implements SingleLineProcessorServiceInt
     private final BiFunction<String, String, String[]> stringSplitterUtil = new StringSplitterUtil();
 
     public SingleLineProcessorService(TopAndAverageSpeedParserInterface topAndAverageSpeedParser,
-                                      FullNameAndLikesAndTransportParserInterface fullNameAndLikesAndTransportParserInterface,
+                                      FullNameAndLikesAndTransportParserInterface fullNameAndLikesAndTransportParser,
                                       UuidParserInterface uuidParser,
                                       IdCodeParserInterface idCodeParser) {
         this.uuidParser = uuidParser;
         this.idCodeParser = idCodeParser;
         this.topAndAverageSpeedParser = topAndAverageSpeedParser;
-        this.fullNameAndLikesAndTransportParser = fullNameAndLikesAndTransportParserInterface;
+        this.fullNameAndLikesAndTransportParser = fullNameAndLikesAndTransportParser;
     }
 
     @Override

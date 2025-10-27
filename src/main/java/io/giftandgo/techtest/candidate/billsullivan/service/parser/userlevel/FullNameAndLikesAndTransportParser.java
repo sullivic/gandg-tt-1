@@ -10,15 +10,15 @@ import org.springframework.stereotype.Component;
 @Component
 public class FullNameAndLikesAndTransportParser implements FullNameAndLikesAndTransportParserInterface {//implements BiFunction<String, FullNameOrLikesOrTransportSelector, FullNameOrLikesOrTransportContainer> {
 
-    private final FullNameOrTransportParserInterface fullNameOrTransportParserInterface;
-    private final LikesParserInterface likesParserInterface;
+    private final FullNameOrTransportParserInterface fullNameOrTransportParser;
+    private final LikesParserInterface likesParser;
 
     public FullNameAndLikesAndTransportParser(
-            FullNameOrTransportParserInterface fullNameOrTransportParserInterface,
-            LikesParserInterface likesParserInterface
+            FullNameOrTransportParserInterface fullNameOrTransportParser,
+            LikesParserInterface likesParser
     ) {
-        this.fullNameOrTransportParserInterface = fullNameOrTransportParserInterface;
-        this.likesParserInterface = likesParserInterface;
+        this.fullNameOrTransportParser = fullNameOrTransportParser;
+        this.likesParser = likesParser;
     }
 
 
@@ -28,11 +28,11 @@ public class FullNameAndLikesAndTransportParser implements FullNameAndLikesAndTr
 
         return switch (fullNameOrLikesOrTransportSelector) {
             case FULL_NAME ->
-                    Either.right(fullNameOrTransportParserInterface.processFullName(fullNameOrLikesOrTransport));
+                    Either.right(fullNameOrTransportParser.processFullName(fullNameOrLikesOrTransport));
             case LIKES ->
-                    Either.left(likesParserInterface.processLikes(fullNameOrLikesOrTransport));
+                    Either.left(likesParser.processLikes(fullNameOrLikesOrTransport));
             case TRANSPORT ->
-                    Either.right(fullNameOrTransportParserInterface.processTransport(fullNameOrLikesOrTransport));
+                    Either.right(fullNameOrTransportParser.processTransport(fullNameOrLikesOrTransport));
         };
 
     }

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BiPredicate;
+import java.util.function.Predicate;
 import org.springframework.beans.factory.annotation.Value;
 
 @Component
@@ -28,61 +29,101 @@ public class IpApiService implements IpApiServiceInterface {
         this.listOfBannedDataCentreProviders = bannedDataCentreProviders;
     }
 
+
+    // NOTE: i want to have Functional-programming here so that it adheres to
+    // NOTE: a common interface. SOLID. swap in-out different fn.
+    Predicate<List<String>> LIST_NULL_OR_BLANK = (listOfStrings) ->
+            (listOfStrings==null || listOfStrings.isEmpty());
+
     @Override
-    public IpApiResponse httpRetrieveAndValidateIpIsWhitelisted(String checkThisIpAddress) {
-        return ipApiClient.doValidateForWhitelistedIpAddress(checkThisIpAddress);
+    public IpApiResponse retrieveThenValidateIpIsWhitelisted(String checkThisIpAddress) {
+        return ipApiClient.validateForWhitelistedIpAddress(checkThisIpAddress);
     }
 
     @Override
-    public boolean incomingHttpRequestDoesMatchBannedIpAddressList(String incomingHttpRequestCountryCode) {
+    public boolean incomingRequestMatchesBannedIpAddressList(String incomingRequestCountryCode) {
 
-        return matchedIpForAnyCountryCodesOnBannedListSpainUsaChina.test(incomingHttpRequestCountryCode, listOfBannedCountryCodes);
+        return matchedIpForAnyCountryCodesOnBannedList.test(incomingRequestCountryCode, listOfBannedCountryCodes);
     }
 
     @Override
-    public boolean incomingHttpRequestDoesMatchBannedDataCentreProviderList(String incomingHttpDataCentreProviderOrg, String incomingHttpDataCentreProviderAs, String incomingHttpDataCentreProviderIsp) {
+    public boolean incomingRequestMatchesBannedDataCentreProviderList(String incomingDataCentreProviderOrg, String incomingHttpDataCentreProviderAs, String incomingHttpDataCentreProviderIsp) {
 
-        List<String> listOfDataCentreProviderMetadataParameters = List.of(incomingHttpDataCentreProviderOrg, incomingHttpDataCentreProviderAs, incomingHttpDataCentreProviderIsp);
+        List<String> listOfDataCentreProviderMetadataParameters = List.of(incomingDataCentreProviderOrg, incomingHttpDataCentreProviderAs, incomingHttpDataCentreProviderIsp);
 
         return
             listOfDataCentreProviderMetadataParameters
                     .stream()
-                    .map(dataCentreProviderMd -> matchedIpForAnyDataCentreProvidersOnBannedListAwsGcpAzure.test(dataCentreProviderMd, listOfBannedDataCentreProviders))
-                    .filter(result -> result)
+                    .map(dataCentreProviderMd -> matchedIpForAnyDataCentreProvidersOnBannedList.test(dataCentreProviderMd, listOfBannedDataCentreProviders))
+//                    .filter(result -> result)
                     .findAny()
                     .orElse(false);
     }
 
-    private final BiPredicate<String, String> matchedIpForOneCountryCodeOrDataCentreProviderSpainUsaChinaOrAwsGcpAzure = (incomingCountryCode, thisBannedCountryCode) ->
+    private final BiPredicate<String, String> matchedIpForOneCountryCodeOrDataCentreProvider = (incomingCountryCode, thisBannedCountryCode) ->
         (incomingCountryCode.toLowerCase().contains(thisBannedCountryCode.toLowerCase()));
 
-    private final BiPredicate<String, List<String>> matchedIpForAnyCountryCodesOnBannedListSpainUsaChina = (incomingCountryCode, thisBannedCountryCodes) -> {
-        if (thisBannedCountryCodes==null || thisBannedCountryCodes.size()<=0) return false;
+    private final BiPredicate<String, List<String>> matchedIpForAnyCountryCodesOnBannedList = (incomingCountryCode, thisBannedCountryCodes) -> {
+        if (LIST_NULL_OR_BLANK.test(thisBannedCountryCodes)) return false;
+//        if (thisBannedCountryCodes==null || thisBannedCountryCodes.size()<=0) return false;
         Optional<String> matchedBannedCountryCodeOpt =
-            thisBannedCountryCodes.stream().filter(thisBannedCountryCode -> matchedIpForOneCountryCodeOrDataCentreProviderSpainUsaChinaOrAwsGcpAzure.test(incomingCountryCode, thisBannedCountryCode)).findAny();
+            thisBannedCountryCodes
+                    .stream()
+                    .filter(thisBannedCountryCode ->
+                            matchedIpForOneCountryCodeOrDataCentreProvider.test(
+                                    incomingCountryCode,
+                                    thisBannedCountryCode))
+                    .findAny();
 
-        if (matchedBannedCountryCodeOpt.isPresent()) {
-            log.info("Incoming http-request does belong to a banned whitelist of ip addresses, value that matched was {} with this {}", incomingCountryCode, matchedBannedCountryCodeOpt.get());
-            return true;
-        } else {
-            log.info("Incoming http-request does not belong to a banned whitelist of ip addresses");
-            return false;
-        }
+        return
+            matchedBannedCountryCodeOpt
+                    .map(matchedBannedCountryCode -> {
+                        log.info("Incoming http-request does belong to a banned whitelist of ip addresses, value that matched was {} with this {}", incomingCountryCode, matchedBannedCountryCodeOpt.get());
+                        return true;
+                    })
+                    .orElseGet(() -> {
+                        log.info("Incoming http-request does not belong to a banned whitelist of ip addresses");
+                        return false;
+                    });
+//        if (matchedBannedCountryCodeOpt.isPresent()) {
+//            log.info("Incoming http-request does belong to a banned whitelist of ip addresses, value that matched was {} with this {}", incomingCountryCode, matchedBannedCountryCodeOpt.get());
+//            return true;
+//        } else {
+//            log.info("Incoming http-request does not belong to a banned whitelist of ip addresses");
+//            return false;
+//        }
     };
 
     /// /////////////////////////////
 
-    private final BiPredicate<String, List<String>> matchedIpForAnyDataCentreProvidersOnBannedListAwsGcpAzure = (incomingDataCentreProvider, thisBannedDataCentreProvider) -> {
-        if (thisBannedDataCentreProvider==null || thisBannedDataCentreProvider.size()<=0) return false;
+    private final BiPredicate<String, List<String>> matchedIpForAnyDataCentreProvidersOnBannedList = (incomingDataCentreProvider, thisBannedDataCentreProvider) -> {
+        if (LIST_NULL_OR_BLANK.test(thisBannedDataCentreProvider)) return false;
+        //        if (thisBannedDataCentreProvider==null || thisBannedDataCentreProvider.size()<=0) return false;
         Optional<String> matchedBannedDataCentreProviderOpt =
-                thisBannedDataCentreProvider.stream().filter(aBannedDataCentreProvider -> matchedIpForOneCountryCodeOrDataCentreProviderSpainUsaChinaOrAwsGcpAzure.test(incomingDataCentreProvider, aBannedDataCentreProvider)).findAny();
+                thisBannedDataCentreProvider
+                        .stream()
+                        .filter(aBannedDataCentreProvider ->
+                                matchedIpForOneCountryCodeOrDataCentreProvider.test(
+                                        incomingDataCentreProvider,
+                                        aBannedDataCentreProvider))
+                        .findAny();
 
-        if (matchedBannedDataCentreProviderOpt.isPresent()) {
-            log.info("Incoming http-request does belong to a banned whitelist of data centre providers, value that matched was {} with this {}", incomingDataCentreProvider, matchedBannedDataCentreProviderOpt.get());
-            return true;
-        } else {
-            log.info("Incoming http-request does not belong to a banned whitelist of data centre providers");
-            return false;
-        }
+        return
+            matchedBannedDataCentreProviderOpt
+                    .map(matchedBannedDataCentreProvider -> {
+                        log.info("Incoming http-request does belong to a banned whitelist of data centre providers, value that matched was {} with this {}", incomingDataCentreProvider, matchedBannedDataCentreProviderOpt.get());
+                        return true;
+                    }).orElseGet(() -> {
+                        log.info("Incoming http-request does not belong to a banned whitelist of data centre providers");
+                        return false;
+                    });
+
+//        if (matchedBannedDataCentreProviderOpt.isPresent()) {
+//            log.info("Incoming http-request does belong to a banned whitelist of data centre providers, value that matched was {} with this {}", incomingDataCentreProvider, matchedBannedDataCentreProviderOpt.get());
+//            return true;
+//        } else {
+//            log.info("Incoming http-request does not belong to a banned whitelist of data centre providers");
+//            return false;
+//        }
     };
 }

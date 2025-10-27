@@ -1,6 +1,8 @@
 package io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -8,20 +10,33 @@ public class LikesParserTest {
 
     private final LikesParser likesParser = new LikesParser(" ", 2);
 
-    @Test
-    void nullOrEmptyStringFailed() {
-        // 1st] given+when
-        boolean parseLikesOkEmptyString = likesParser.processLikes("");
-        // 1st] then
-        assertThat(parseLikesOkEmptyString).isFalse();
-        // 2nd] given+when
-        boolean parseLikesOkNullString = likesParser.processLikes(null);
-        // 2nd] then
-        assertThat(parseLikesOkNullString).isFalse();
-        // 3rd] given+when
-        boolean parseLikesOkStringButBlank = likesParser.processLikes("    ");
-        // 3rd] then
-        assertThat(parseLikesOkStringButBlank).isFalse();
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            ""
+            "NULL"
+            "     "
+    """)
+//    @Test
+    void nullOrEmptyStringFailed(String inputParamToBeParsed) {
+
+        // 1st+2nd+3rd] given+when
+        boolean parseLikesOk = likesParser.processLikes(inputParamToBeParsed);
+        // 1st+2nd+3rd] then
+        assertThat(parseLikesOk).isFalse();
+
+//
+//        // 1st] given+when
+//        boolean parseLikesOkEmptyString = likesParser.processLikes("");
+//        // 1st] then
+//        assertThat(parseLikesOkEmptyString).isFalse();
+//        // 2nd] given+when
+//        boolean parseLikesOkNullString = likesParser.processLikes(null);
+//        // 2nd] then
+//        assertThat(parseLikesOkNullString).isFalse();
+//        // 3rd] given+when
+//        boolean parseLikesOkStringButBlank = likesParser.processLikes("    ");
+//        // 3rd] then
+//        assertThat(parseLikesOkStringButBlank).isFalse();
     }
 
     @Test

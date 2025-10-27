@@ -1,21 +1,14 @@
 package io.giftandgo.techtest.candidate.billsullivan.service;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
-import io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor.SingleLineProcessorService;
 import io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor.SingleLineProcessorServiceInterface;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Function;
 import java.util.function.Predicate;
 
 @Component
-public class MultipleLineProcessorService implements MultipleLineProcessorServiceInterface { //Function<List<String>, Optional<List<OutputFileServiceDto>>> {
-
-    private final Logger log = LoggerFactory.getLogger(this.getClass());
+public class MultipleLineProcessorService implements MultipleLineProcessorServiceInterface {
 
     private final SingleLineProcessorServiceInterface singleLineProcessorService;
 
@@ -58,11 +51,13 @@ public class MultipleLineProcessorService implements MultipleLineProcessorServic
                     .toList();
 
         // TODO: do we want to log something useful here bill?
-        if (listOutputFileServiceDto.isEmpty()) {
-            return Optional.empty();
-        } else {
-            return Optional.of(listOutputFileServiceDto);
-        }
+        return Optional.of(listOutputFileServiceDto);
+
+//        if (listOutputFileServiceDto.isEmpty()) {
+//            return Optional.empty();
+//        } else {
+//            return Optional.of(listOutputFileServiceDto);
+//        }
     }
 
     private final Predicate<List<String>> moreThanOneValidLine = linesOfFileAsList ->

@@ -10,6 +10,8 @@ import io.vavr.control.Either;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Optional;
@@ -18,6 +20,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
 
+// NOTE: slightly ran out of time.
+// NOTE: bill would like to take out commonalities into a separate function,,
+// NOTE: the Mockito.when() and Mockito.verify() into a function each. and just call generically
 @ExtendWith(MockitoExtension.class)
 public class SingleLineProcessorServiceTest {
 
@@ -37,11 +42,20 @@ public class SingleLineProcessorServiceTest {
         singleLineProcessorService = new SingleLineProcessorService(topAndAverageSpeedParser, fullNameAndLikesAndTransportParser, uuidParser, idCodeParser);
     }
 
-    @Test
-    void nullOrBlankOrEmptyInputParameterFailed() {
-        assertThat(singleLineProcessorService.processSingleLine(null, "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
-        assertThat(singleLineProcessorService.processSingleLine("", "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
-        assertThat(singleLineProcessorService.processSingleLine("    ", "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            "NULL"
+            ""
+            "     "
+    """)
+//    @Test
+    void nullOrBlankOrEmptyInputParameterFailed(String inputParamToBeProcessed) {
+
+        assertThat(singleLineProcessorService.processSingleLine(inputParamToBeProcessed, "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
+
+//        assertThat(singleLineProcessorService.processSingleLine(null, "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
+//        assertThat(singleLineProcessorService.processSingleLine("", "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
+//        assertThat(singleLineProcessorService.processSingleLine("    ", "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
     }
 
     @Test

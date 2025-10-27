@@ -13,13 +13,13 @@ public class LikesParser implements LikesParserInterface {
 
     private final BiFunction<String, Integer, Either<Exception, Optional<String[]>>> stringArrayValidator;
 
-    private final int requiredNumberOfElementsAfterSplitting;
+    private final int requiredNumElements;
 
     public LikesParser(
             @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.likesparser.regexpattern}") String regExPatternForDelimiter,
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.likesparser.elementsaftersplitting}") int requiredNumberOfElementsAfterSplitting) {
+            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.likesparser.elementsaftersplitting}") int requiredNumElements) {
         this.stringArrayValidator = new StringArrayValidator(regExPatternForDelimiter);
-        this.requiredNumberOfElementsAfterSplitting = requiredNumberOfElementsAfterSplitting;
+        this.requiredNumElements = requiredNumElements;
     }
 
     // NOTE: Point to discuss - Is it a good pattern to have a re-usable function that throws?
@@ -31,7 +31,7 @@ public class LikesParser implements LikesParserInterface {
     @Override
     public boolean processLikes(String weLikeFruit) throws ValidationFailedException {
 
-        Either<Exception, Optional<String[]>> returnWeLikeFruitEither = stringArrayValidator.apply(weLikeFruit, requiredNumberOfElementsAfterSplitting);
+        Either<Exception, Optional<String[]>> returnWeLikeFruitEither = stringArrayValidator.apply(weLikeFruit, requiredNumElements);
 
         if (returnWeLikeFruitEither.isLeft()) {
             throw new ValidationFailedException(returnWeLikeFruitEither.getLeft());

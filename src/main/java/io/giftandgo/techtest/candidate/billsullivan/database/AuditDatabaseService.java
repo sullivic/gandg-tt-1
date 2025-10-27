@@ -15,7 +15,7 @@ import java.time.ZonedDateTime;
 import java.util.Optional;
 
 @Service
-public class AuditDatabaseService {
+public class AuditDatabaseService implements AuditDatabaseServiceInterface {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
@@ -33,9 +33,11 @@ public class AuditDatabaseService {
     // NOTE: if all went successfully, then Optional.empty() is returned,
     // NOTE: if error occurred, then we put it into the Optional.
     // NOTE: as a good alternative, we could have used Either<>
+    @Override
     public Optional<RuntimeException> trustedSaveToAuditTable(long requestTimestampStart, HttpStatus responseHttpStatus, String requestUri, String requestCountryCode, String requestIpAddress, String requestIpProviderIsp) {
         log.info("zoneIdentifier = {}", this.zoneIdentifier); // TEMPORARY
-        ZoneId zoneId = ZoneId.of("Europe/London"); // TODO: swap with the zoneIdentifier
+//        ZoneId zoneId = ZoneId.of("Europe/London"); // TODO: swap with the zoneIdentifier
+        ZoneId zoneId = ZoneId.of(this.zoneIdentifier); // TODO: swap with the zoneIdentifier
         AuditEntity auditEntity =
                 AuditEntity
                         .builder()

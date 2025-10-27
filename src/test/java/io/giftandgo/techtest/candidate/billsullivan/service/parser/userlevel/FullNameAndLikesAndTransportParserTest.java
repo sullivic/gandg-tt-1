@@ -8,6 +8,8 @@ import io.vavr.control.Either;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -31,20 +33,32 @@ public class FullNameAndLikesAndTransportParserTest {
         FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER = new FullNameAndLikesAndTransportParser(fullNameOrTransportParser, likesParser);
     }
 
-    @Test
-    void nullOrEmptyStringFailedForTransport() {
-        // 1st] given+when
-        Either<Boolean, String> transportEmptyStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.TRANSPORT, "");
-        // 1st] then
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            ""
+            "NULL"
+            "     "
+    """)
+//    @Test
+    void nullOrEmptyStringFailedForTransport(String inputParmToBeProcessed) {
+
+        // 1st+2nd+3rd] given+when
+        Either<Boolean, String> transportEmptyStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.TRANSPORT, inputParmToBeProcessed);
+        // 1st+2nd+3rd] then
         assertThat(transportEmptyStringEither).isNotNull();
-        // 2nd] given+when
-        Either<Boolean, String>  transportNullStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.TRANSPORT, null);
-        // 2nd] then
-        assertThat(transportNullStringEither).isNotNull();
-        // 3rd] given+when
-        Either<Boolean, String>  transportValidStringButBlankEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.TRANSPORT, "    ");
-        // 3rd] then
-        assertThat(transportValidStringButBlankEither).isNotNull();
+
+//        // 1st] given+when
+//        Either<Boolean, String> transportEmptyStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.TRANSPORT, "");
+//        // 1st] then
+//        assertThat(transportEmptyStringEither).isNotNull();
+//        // 2nd] given+when
+//        Either<Boolean, String>  transportNullStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.TRANSPORT, null);
+//        // 2nd] then
+//        assertThat(transportNullStringEither).isNotNull();
+//        // 3rd] given+when
+//        Either<Boolean, String>  transportValidStringButBlankEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.TRANSPORT, "    ");
+//        // 3rd] then
+//        assertThat(transportValidStringButBlankEither).isNotNull();
     }
 
     @Test
@@ -69,20 +83,32 @@ public class FullNameAndLikesAndTransportParserTest {
     }
 
 
-    @Test
-    void nullOrEmptyStringFailedForFullName() {
-        // 1st] given+when
-        Either<Boolean, String>  fullNameEmptyStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.FULL_NAME, "");
-        // 1st] then
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            ""
+            "NULL"
+            "     "
+    """)
+//    @Test
+    void nullOrEmptyStringFailedForFullName(String inputParamToBeProcessed) {
+
+        // 1st+2nd+3rd] given+when
+        Either<Boolean, String>  fullNameEmptyStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.FULL_NAME, inputParamToBeProcessed);
+        // 1st+2nd+3rd] then
         assertThat(fullNameEmptyStringEither).isNotNull();
-        // 2nd] given+when
-        Either<Boolean, String>  fullNameNullStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.FULL_NAME, null);
-        // 2nd] then
-        assertThat(fullNameNullStringEither).isNotNull();
-        // 3rd] given+when
-        Either<Boolean, String>  fullNameValidStringButBlankEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.FULL_NAME, "    ");
-        // 3rd] then
-        assertThat(fullNameValidStringButBlankEither).isNotNull();
+
+//        // 1st] given+when
+//        Either<Boolean, String>  fullNameEmptyStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.FULL_NAME, "");
+//        // 1st] then
+//        assertThat(fullNameEmptyStringEither).isNotNull();
+//        // 2nd] given+when
+//        Either<Boolean, String>  fullNameNullStringEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.FULL_NAME, null);
+//        // 2nd] then
+//        assertThat(fullNameNullStringEither).isNotNull();
+//        // 3rd] given+when
+//        Either<Boolean, String>  fullNameValidStringButBlankEither = FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.FULL_NAME, "    ");
+//        // 3rd] then
+//        assertThat(fullNameValidStringButBlankEither).isNotNull();
     }
 
     @Test
@@ -107,23 +133,37 @@ public class FullNameAndLikesAndTransportParserTest {
     }
 
 
-    @Test
-    void nullOrEmptyStringFailed() {
-        // 1st] given+when
-        when(likesParser.processLikes("")).thenThrow(new ValidationFailedException("problem occurred in the server because of an error with the input parameter"));
-        assertThatThrownBy(() -> FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.LIKES, "")).isInstanceOf(ValidationFailedException.class).hasMessage("problem occurred in the server because of an error with the input parameter");
-        // 1st] then
-        verify(likesParser).processLikes("");
-        // 2nd] given+when
-        when(likesParser.processLikes(null)).thenThrow(new ValidationFailedException("problem occurred in the server because of an error with the input parameter"));
-        assertThatThrownBy(() -> FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.LIKES, null)).isInstanceOf(ValidationFailedException.class).hasMessage("problem occurred in the server because of an error with the input parameter");
-        // 2nd] then
-        verify(likesParser).processLikes(null);
-        // 3rd] given+when
-        when(likesParser.processLikes("    ")).thenThrow(new ValidationFailedException("problem occurred in the server because of an error with the input parameter"));
-        assertThatThrownBy(() -> FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.LIKES, "    ")).isInstanceOf(ValidationFailedException.class).hasMessage("problem occurred in the server because of an error with the input parameter");
-        // 3rd] then
-        verify(likesParser).processLikes("    ");
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            ""
+            "NULL"
+            "     "
+    """)
+//    @Test
+    void nullOrEmptyStringFailed(String inputParamToBeProcessed) {
+
+        // 1st+2nd+3rd] given+when
+        when(likesParser.processLikes(inputParamToBeProcessed)).thenThrow(new ValidationFailedException("problem occurred in the server because of an error with the input parameter"));
+        assertThatThrownBy(() -> FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.LIKES, inputParamToBeProcessed)).isInstanceOf(ValidationFailedException.class).hasMessage("problem occurred in the server because of an error with the input parameter");
+        // 1st+2nd+3rd] then
+        verify(likesParser).processLikes(inputParamToBeProcessed);
+
+
+//        // 1st] given+when
+//        when(likesParser.processLikes("")).thenThrow(new ValidationFailedException("problem occurred in the server because of an error with the input parameter"));
+//        assertThatThrownBy(() -> FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.LIKES, "")).isInstanceOf(ValidationFailedException.class).hasMessage("problem occurred in the server because of an error with the input parameter");
+//        // 1st] then
+//        verify(likesParser).processLikes("");
+//        // 2nd] given+when
+//        when(likesParser.processLikes(null)).thenThrow(new ValidationFailedException("problem occurred in the server because of an error with the input parameter"));
+//        assertThatThrownBy(() -> FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.LIKES, null)).isInstanceOf(ValidationFailedException.class).hasMessage("problem occurred in the server because of an error with the input parameter");
+//        // 2nd] then
+//        verify(likesParser).processLikes(null);
+//        // 3rd] given+when
+//        when(likesParser.processLikes("    ")).thenThrow(new ValidationFailedException("problem occurred in the server because of an error with the input parameter"));
+//        assertThatThrownBy(() -> FULL_NAME_AND_LIKES_AND_TRANSPORT_PARSER.processFullNameOrLikesOrTransport(FullNameOrLikesOrTransportSelector.LIKES, "    ")).isInstanceOf(ValidationFailedException.class).hasMessage("problem occurred in the server because of an error with the input parameter");
+//        // 3rd] then
+//        verify(likesParser).processLikes("    ");
     }
 
     @Test

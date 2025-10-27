@@ -1,6 +1,7 @@
 package io.giftandgo.techtest.candidate.billsullivan.utils;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static io.giftandgo.techtest.candidate.billsullivan.utils.FunctionalUtilLibrary.SPLIT_UP_BY_DELIMITER_TOKENS_LENGTH;
 import static io.giftandgo.techtest.candidate.billsullivan.utils.FunctionalUtilLibrary.STRING_NULL_OR_BLANK;
@@ -8,25 +9,29 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class FunctionalUtilLibraryTest {
 
-    // TODO: time permitting Bill, change this for a ParameterizedTest with CsvSource with 2 params, the string and the true/false outcome as a pair.
-    // TODO: so the assertEquals() has been chosen specifically so this can be passed in from the @CsvSource
-    @Test
-    void successNullOrBlankString() {
-        assertEquals(true, STRING_NULL_OR_BLANK.test(""));
-        assertEquals(true, STRING_NULL_OR_BLANK.test(null));
-        assertEquals(true, STRING_NULL_OR_BLANK.test("     "));
-        assertEquals(false, STRING_NULL_OR_BLANK.test("A"));
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            "",      true
+            "NULL",  true
+            "     ", true
+            "A",     false
+    """)
+    void nullOrBlankString(String inputParamIsNullOrBlank, boolean expected) {
+        assertEquals(expected, STRING_NULL_OR_BLANK.test(inputParamIsNullOrBlank));
     }
 
-    // TODO: time permitting Bill, change this for a ParameterizedTest with CsvSource with 2 params, the string and the true/false outcome as a pair.
-    // TODO: so the assertEquals() has been chosen specifically so this can be passed in from the @CsvSource
-    @Test
-    void success2() {
-        assertEquals(true, SPLIT_UP_BY_DELIMITER_TOKENS_LENGTH.test(new String[]{"one","two","three"}, 3));
-        assertEquals(true, SPLIT_UP_BY_DELIMITER_TOKENS_LENGTH.test(new String[]{"one","two","three","four", "five", "six"}, 6));
-        assertEquals(true, SPLIT_UP_BY_DELIMITER_TOKENS_LENGTH.test(new String[]{}, 0));
-        assertEquals(false, SPLIT_UP_BY_DELIMITER_TOKENS_LENGTH.test(null, 0));
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            "one,two,three", 3, true
+            "one,two,three,four,five,six", 6, true
+            "", 0, true
+            "NULL", 0, false
+            "one,two,three", 6, false
+    """)
+    void splitUpByDelimiterValidateCorrectLengthTokens(String inputRawString, int expectedNumberOfTokensAfterSplitting, boolean expected) {
 
-        assertEquals(false, SPLIT_UP_BY_DELIMITER_TOKENS_LENGTH.test(new String[]{"one","two","three"}, 6));
+        String[] predicateInputParam = inputRawString == null ? null : inputRawString.isEmpty() ? new String[]{} : inputRawString.split(",");
+
+        assertEquals(expected, SPLIT_UP_BY_DELIMITER_TOKENS_LENGTH.test(predicateInputParam, expectedNumberOfTokensAfterSplitting));
     }
 }

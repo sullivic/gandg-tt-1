@@ -9,10 +9,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class TopAndAverageSpeedParser implements TopAndAverageSpeedParserInterface {
 
-    private final AverageSpeedOrTopSpeedParserInterface averageSpeedOrTopSpeedParserInterface;
+    private final AverageSpeedOrTopSpeedParserInterface averageSpeedOrTopSpeedParser;
 
-    public TopAndAverageSpeedParser(AverageSpeedOrTopSpeedParserInterface averageSpeedOrTopSpeedParserInterface) {
-        this.averageSpeedOrTopSpeedParserInterface = averageSpeedOrTopSpeedParserInterface;
+    public TopAndAverageSpeedParser(AverageSpeedOrTopSpeedParserInterface averageSpeedOrTopSpeedParser) {
+        this.averageSpeedOrTopSpeedParser = averageSpeedOrTopSpeedParser;
     }
 
     @Override
@@ -20,9 +20,9 @@ public class TopAndAverageSpeedParser implements TopAndAverageSpeedParserInterfa
 
         return switch (topOrAverageSpeedSelector) {
             case AVERAGE_SPEED ->
-                    Either.left(averageSpeedOrTopSpeedParserInterface.processAverageSpeed(averageOrTopSpeedString));
+                    Either.left(averageSpeedOrTopSpeedParser.processAverageSpeed(averageOrTopSpeedString));
             case TOP_SPEED ->
-                    Either.right(averageSpeedOrTopSpeedParserInterface.processTopSpeed(averageOrTopSpeedString));
+                    Either.right(averageSpeedOrTopSpeedParser.processTopSpeed(averageOrTopSpeedString));
         };
     }
 }

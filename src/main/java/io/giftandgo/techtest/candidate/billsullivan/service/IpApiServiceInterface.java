@@ -4,9 +4,9 @@ import io.giftandgo.techtest.candidate.billsullivan.client.httpresponse.IpApiRes
 
 public interface IpApiServiceInterface {
 
-    IpApiResponse httpRetrieveAndValidateIpIsWhitelisted(String checkThisIpAddress);
+    IpApiResponse retrieveThenValidateIpIsWhitelisted(String checkThisIpAddress);
 
-    boolean incomingHttpRequestDoesMatchBannedIpAddressList(String incomingHttpRequestCountryCode);
+    boolean incomingRequestMatchesBannedIpAddressList(String incomingRequestCountryCode);
 
-    boolean incomingHttpRequestDoesMatchBannedDataCentreProviderList(String incomingHttpDataCentreProviderOrg, String incomingHttpDataCentreProviderAs, String incomingHttpDataCentreProviderIsp);
+    boolean incomingRequestMatchesBannedDataCentreProviderList(String incomingDataCentreProviderOrg, String incomingHttpDataCentreProviderAs, String incomingHttpDataCentreProviderIsp);
 }
