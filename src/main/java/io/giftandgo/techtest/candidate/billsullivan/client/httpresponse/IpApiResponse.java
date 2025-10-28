@@ -10,9 +10,9 @@ import lombok.Value;
 @Value
 @ToString
 public class IpApiResponse {
-    String status;// --> LATER!!!!!!    IpApiStatusEnum status;
+    String status;
     String message;
-    String countryCode; //NOTE: we tried this one --> more time -->Locale.IsoCountryCode countryCode;
+    String countryCode;
     Boolean hosting;
     String isp;
     String org;

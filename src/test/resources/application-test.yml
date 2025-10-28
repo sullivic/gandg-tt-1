@@ -20,6 +20,11 @@ spring:
         ipapiservice:
           banned-country-codes: "ES, CN, US"
           data-centre-providers: "AWS, GCP, Azure"
+      controller:
+        csvfileprocessorcontroller:
+          endoflinecharacter: "\n"
+          outputfiledelimitercharacter: "|"
+          multipartuploadedfilename: "file-being-uploaded"
 #            - ES
 #            - CN
 #            - US

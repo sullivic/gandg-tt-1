@@ -14,6 +14,8 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Optional;
 
+// NOTE: clean-code. we do not want 6 input parameters into any method.
+// NOTE: so, time-permitting we should create a Tuple<> or a DTO etc for this.
 @Service
 public class AuditDatabaseServiceImpl implements AuditDatabaseService {
 

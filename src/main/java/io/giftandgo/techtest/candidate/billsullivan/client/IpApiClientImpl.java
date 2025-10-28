@@ -49,7 +49,7 @@ public class IpApiClientImpl implements IpApiClient {
                             .toEntity(String.class)
                             .getBody();
             if (STRING_NULL_OR_BLANK.test(httpResponseRawString)) throw new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to string returned from the backend server being null/empty/blank value was "+httpResponseRawString);
-            if (detectStatusFailWithinJsonString.test(httpResponseRawString)) throw new MyAppR4jException("IpApiClientImpl about check the json response from the backend server for failed json format. this condition was detected. exiting. cannot process.");
+            if (DETECT_STATUS_FAIL_WITHIN_JSON_STRING.test(httpResponseRawString)) throw new MyAppR4jException("IpApiClientImpl about check the json response from the backend server for failed json format. this condition was detected. exiting. cannot process.");
             return objectMapper.readValue(httpResponseRawString, IpApiResponse.class);
         } catch (RuntimeException runtimeException) {
             log.error("IpApiClient|doValidateForWhitelistedIpAddress threw RuntimeException with message = {}", runtimeException.getMessage());
@@ -60,6 +60,6 @@ public class IpApiClientImpl implements IpApiClient {
         }
     }
 
-    private final Predicate<String> detectStatusFailWithinJsonString = jsonString ->
+    private static final Predicate<String> DETECT_STATUS_FAIL_WITHIN_JSON_STRING = jsonString ->
         jsonString.contains(BACKEND_SERVER_FAILURE_JSON_PROPERTY_NAME) && jsonString.contains(BACKEND_SERVER_FAILURE_JSON_PROPERTY_VALUE);
 }
