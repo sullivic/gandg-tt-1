@@ -1,11 +1,11 @@
-package io.giftandgo.techtest.candidate.billsullivan.controller.functions;
+package io.giftandgo.techtest.candidate.billsullivan.facade.functions;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class PersistAuditExceptionOccurred implements PersistAuditExceptionOccurredInterface {
+public class PersistAuditExceptionOccurredImpl implements PersistAuditExceptionOccurred {
 
-    private static final Logger log = LoggerFactory.getLogger(PersistAuditExceptionOccurred.class);
+    private static final Logger log = LoggerFactory.getLogger(PersistAuditExceptionOccurredImpl.class);
 
     private static final String LOG_STATEMENT_CONST = "CsvFileProcessorController all processed correctly but during writing audit logs it failed to persist with error message = {}, requestedUri = {}, requestIpAddress = {}";
 
