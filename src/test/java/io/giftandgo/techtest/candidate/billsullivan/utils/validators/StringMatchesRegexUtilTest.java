@@ -1,6 +1,9 @@
 package io.giftandgo.techtest.candidate.billsullivan.utils.validators;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
 import java.util.function.Predicate;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -12,14 +15,17 @@ public class StringMatchesRegexUtilTest {
 
     private Predicate<String> stringMatchesRegexUtil = null;
 
-    @Test
-    void nullOrEmptyInputString() {
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            "NULL"
+            ""
+            "     "
+    """)
+    void nullOrEmptyInputString(String inputParamToBeParsed) {
         // given
         stringMatchesRegexUtil = new StringMatchesRegexUtil(VALID_REGEX_CONST);
         // when+then
-        assertThat(stringMatchesRegexUtil.test(null)).isFalse();
-        assertThat(stringMatchesRegexUtil.test("")).isFalse();
-        assertThat(stringMatchesRegexUtil.test("     ")).isFalse();
+        assertThat(stringMatchesRegexUtil.test(inputParamToBeParsed)).isFalse();
     }
 
     @Test

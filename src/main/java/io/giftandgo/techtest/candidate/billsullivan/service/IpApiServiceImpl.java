@@ -55,7 +55,6 @@ public class IpApiServiceImpl implements IpApiService {
             listOfDataCentreProviderMetadataParameters
                     .stream()
                     .map(dataCentreProviderMd -> matchedIpForAnyDataCentreProvidersOnBannedList.test(dataCentreProviderMd, listOfBannedDataCentreProviders))
-//                    .filter(result -> result)
                     .findAny()
                     .orElse(false);
     }
@@ -65,7 +64,6 @@ public class IpApiServiceImpl implements IpApiService {
 
     private final BiPredicate<String, List<String>> matchedIpForAnyCountryCodesOnBannedList = (incomingCountryCode, thisBannedCountryCodes) -> {
         if (LIST_NULL_OR_BLANK.test(thisBannedCountryCodes)) return false;
-//        if (thisBannedCountryCodes==null || thisBannedCountryCodes.size()<=0) return false;
         Optional<String> matchedBannedCountryCodeOpt =
             thisBannedCountryCodes
                     .stream()
@@ -85,20 +83,10 @@ public class IpApiServiceImpl implements IpApiService {
                         log.info("Incoming http-request does not belong to a banned whitelist of ip addresses");
                         return false;
                     });
-//        if (matchedBannedCountryCodeOpt.isPresent()) {
-//            log.info("Incoming http-request does belong to a banned whitelist of ip addresses, value that matched was {} with this {}", incomingCountryCode, matchedBannedCountryCodeOpt.get());
-//            return true;
-//        } else {
-//            log.info("Incoming http-request does not belong to a banned whitelist of ip addresses");
-//            return false;
-//        }
     };
-
-    /// /////////////////////////////
 
     private final BiPredicate<String, List<String>> matchedIpForAnyDataCentreProvidersOnBannedList = (incomingDataCentreProvider, thisBannedDataCentreProvider) -> {
         if (LIST_NULL_OR_BLANK.test(thisBannedDataCentreProvider)) return false;
-        //        if (thisBannedDataCentreProvider==null || thisBannedDataCentreProvider.size()<=0) return false;
         Optional<String> matchedBannedDataCentreProviderOpt =
                 thisBannedDataCentreProvider
                         .stream()
@@ -117,13 +105,5 @@ public class IpApiServiceImpl implements IpApiService {
                         log.info("Incoming http-request does not belong to a banned whitelist of data centre providers");
                         return false;
                     });
-
-//        if (matchedBannedDataCentreProviderOpt.isPresent()) {
-//            log.info("Incoming http-request does belong to a banned whitelist of data centre providers, value that matched was {} with this {}", incomingDataCentreProvider, matchedBannedDataCentreProviderOpt.get());
-//            return true;
-//        } else {
-//            log.info("Incoming http-request does not belong to a banned whitelist of data centre providers");
-//            return false;
-//        }
     };
 }

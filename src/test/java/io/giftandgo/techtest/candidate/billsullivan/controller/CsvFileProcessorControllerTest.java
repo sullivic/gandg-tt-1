@@ -2,7 +2,6 @@ package io.giftandgo.techtest.candidate.billsullivan.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.WireMockServer;
-//import com.github.tomakehurst.wiremock.client.WireMock;
 import io.giftandgo.techtest.candidate.billsullivan.client.httpresponse.IpApiResponse;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.AfterEach;
@@ -17,7 +16,6 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import java.util.function.Supplier;
 
-//import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static com.github.tomakehurst.wiremock.client.WireMock.configureFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.verify;
 import static com.github.tomakehurst.wiremock.client.WireMock.stubFor;
@@ -61,7 +59,7 @@ public class CsvFileProcessorControllerTest {
 
     @BeforeEach
     void setup() {
-        wireMockServer = new WireMockServer(options().port(8089));
+        wireMockServer = new WireMockServer(options().port(8089)); //fixed port for @Configuration RestClient and WireMockServer!
         wireMockServer.start();
         configureFor("localhost", wireMockServer.port());
     }
@@ -119,9 +117,6 @@ public class CsvFileProcessorControllerTest {
                     .andExpect(status().isBadRequest());
 
         verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
-//                .willReturn(aResponse()
-//                        .withStatus(200)
-//                        .withBody("{\"key\":\"key1\",\"status\":\"fail\"}")));
     }
 
 
@@ -140,8 +135,6 @@ public class CsvFileProcessorControllerTest {
                         .andExpect(status().isBadRequest());
 
         verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
-//                .willReturn(aResponse()
-//                        .withStatus(400)));
     }
 
     @Test
@@ -159,8 +152,6 @@ public class CsvFileProcessorControllerTest {
                         .andExpect(status().isBadRequest());
 
         verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
-//                .willReturn(aResponse()
-//                        .withStatus(401)));
     }
 
     @Test
@@ -178,8 +169,6 @@ public class CsvFileProcessorControllerTest {
                         .andExpect(status().isBadRequest());
 
         verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
-//                .willReturn(aResponse()
-//                        .withStatus(403)));
     }
 
     @Test
@@ -197,8 +186,6 @@ public class CsvFileProcessorControllerTest {
                         .andExpect(status().isBadRequest());
 
         verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
-//                .willReturn(aResponse()
-//                        .withStatus(404)));
     }
 
     @Test
@@ -216,8 +203,6 @@ public class CsvFileProcessorControllerTest {
                         .andExpect(status().isBadRequest());
 
         verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
-//                .willReturn(aResponse()
-//                        .withStatus(500)));
     }
 
     @Test
@@ -237,9 +222,6 @@ public class CsvFileProcessorControllerTest {
                         .andExpect(status().isForbidden());
 
         verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
-//                .willReturn(aResponse()
-//                        .withStatus(200)
-//                        .withBody(objectMapper.writeValueAsString(ipApiResponseWireMock))));
     }
 
     @Test
@@ -259,9 +241,6 @@ public class CsvFileProcessorControllerTest {
                         .andExpect(status().isForbidden());
 
         verify(getRequestedFor(urlEqualTo(String.format(FORMAT_OF_URL_RETRIEVE_WHITELIST_IP_STATUS, VALID_AND_WELL_FORMED_IP_ADDRESS))));
-//                .willReturn(aResponse()
-//                        .withStatus(200)
-//                        .withBody(objectMapper.writeValueAsString(ipApiResponseWireMock))));
     }
 
     private final Supplier<String> responseSuccessfulSuccessful = () -> {
@@ -270,11 +249,6 @@ public class CsvFileProcessorControllerTest {
         String s2 = "Jenny Walters|Rides A Scooter|15.3";
         return s0 + END_OF_LINE + s1 + END_OF_LINE + s2;
     };
-
-//    private final Supplier<String> responseSuccessfulFailure = () -> {
-//        String s0 = "John Smith|Rides A Bike|12.1";
-//        return s0 + END_OF_LINE;
-//    };
 
     private final Supplier<MockMultipartFile> POPULATE_MOCK_MULTIPART_FILE_SUCCEED = () -> {
         StringBuffer fileContent = new StringBuffer();

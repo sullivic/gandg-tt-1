@@ -193,14 +193,7 @@ public class CsvFileProcessorFacadeTest {
         assertThat(outputFileServiceDtosOptional).isNotNull().isPresent();
         List<OutputFileServiceDto> outputFileServiceDtos = outputFileServiceDtosOptional.get();
         assertThat(outputFileServiceDtos).hasSize(1);
-//        OUTPUT_FILE_SERVICE_DTO_CHECK
         assertThat(outputFileServiceDtos.stream().anyMatch(OUTPUT_FILE_SERVICE_DTO_CHECK)).isTrue();
-//        assertThat(outputFileServiceDtos.stream().anyMatch(outputFileServiceDtoInner ->
-//                outputFileServiceDtoInner.getTransport().equals("Driving My Car")
-//                        &&
-//                        outputFileServiceDtoInner.getFullName().equals("John Doe")
-//                        &&
-//                        outputFileServiceDtoInner.getTopSpeed().equals(154.67f))).isTrue();
     }
 
     private static final Predicate<OutputFileServiceDto> OUTPUT_FILE_SERVICE_DTO_CHECK = outputFileServiceDto ->

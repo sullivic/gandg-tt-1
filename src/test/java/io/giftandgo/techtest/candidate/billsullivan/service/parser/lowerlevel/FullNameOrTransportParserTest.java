@@ -17,18 +17,10 @@ public class FullNameOrTransportParserTest {
             "NULL"
             "     "
     """)
-//    @Test
     void nullOrEmptyStringFailedForTransport(String inputParamToBeParsed) {
 
         // 1st+2nd+3rd] given+when
         assertThatThrownBy(() -> FULLNAME_OR_TRANSPORT_PARSER.processTransport(inputParamToBeParsed)).isInstanceOf(ValidationFailedException.class).hasMessage("Transport Parsing, returned empty content. cannot process.");
-
-//        // 1st] given+when
-//        assertThatThrownBy(() -> FULLNAME_OR_TRANSPORT_PARSER.processTransport("")).isInstanceOf(ValidationFailedException.class).hasMessage("Transport Parsing, returned empty content. cannot process.");
-//        // 2nd] given+when
-//        assertThatThrownBy(() -> FULLNAME_OR_TRANSPORT_PARSER.processTransport(null)).isInstanceOf(ValidationFailedException.class).hasMessage("Transport Parsing, returned empty content. cannot process.");
-//        // 3rd] given+when
-//        assertThatThrownBy(() -> FULLNAME_OR_TRANSPORT_PARSER.processTransport("    ")).isInstanceOf(ValidationFailedException.class).hasMessage("Transport Parsing, returned empty content. cannot process.");
     }
 
     @Test
@@ -52,18 +44,10 @@ public class FullNameOrTransportParserTest {
             "NULL"
             "     "
     """)
-//    @Test
     void nullOrEmptyStringFailedForFullName(String inputParamToBeParsed) {
 
         // 1st] given+when
         assertThatThrownBy(() -> FULLNAME_OR_TRANSPORT_PARSER.processFullName(inputParamToBeParsed)).isInstanceOf(ValidationFailedException.class).hasMessage("Full Name Parsing, returned empty content. cannot process.");
-
-//        // 1st] given+when
-//        assertThatThrownBy(() -> FULLNAME_OR_TRANSPORT_PARSER.processFullName("")).isInstanceOf(ValidationFailedException.class).hasMessage("Full Name Parsing, returned empty content. cannot process.");
-//        // 2nd] given+when
-//        assertThatThrownBy(() -> FULLNAME_OR_TRANSPORT_PARSER.processFullName(null)).isInstanceOf(ValidationFailedException.class).hasMessage("Full Name Parsing, returned empty content. cannot process.");
-//        // 3rd] given+when
-//        assertThatThrownBy(() -> FULLNAME_OR_TRANSPORT_PARSER.processFullName("    ")).isInstanceOf(ValidationFailedException.class).hasMessage("Full Name Parsing, returned empty content. cannot process.");
     }
 
     @Test

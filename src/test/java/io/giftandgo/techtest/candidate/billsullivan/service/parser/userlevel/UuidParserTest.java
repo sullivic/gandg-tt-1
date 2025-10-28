@@ -2,6 +2,8 @@ package io.giftandgo.techtest.candidate.billsullivan.service.parser.userlevel;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -9,11 +11,14 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class UuidParserTest {
     private static final UuidParser UUID_PARSER = new UuidParserImpl();
 
-    @Test
-    void nullOrBlankOrEmptyInputParameterFailed() {
-        assertThat(UUID_PARSER.processUuid(null)).isFalse();
-        assertThat(UUID_PARSER.processUuid("")).isFalse();
-        assertThat(UUID_PARSER.processUuid("    ")).isFalse();
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            "NULL"
+            ""
+            "     "
+    """)
+    void nullOrBlankOrEmptyInputParameterFailed(String inputParamToBeProcessed) {
+        assertThat(UUID_PARSER.processUuid(inputParamToBeProcessed)).isFalse();
     }
 
     @Test

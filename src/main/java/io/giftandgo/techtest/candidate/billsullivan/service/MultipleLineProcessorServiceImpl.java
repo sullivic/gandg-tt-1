@@ -52,12 +52,6 @@ public class MultipleLineProcessorServiceImpl implements MultipleLineProcessorSe
 
         // TODO: do we want to log something useful here bill?
         return Optional.of(listOutputFileServiceDto);
-
-//        if (listOutputFileServiceDto.isEmpty()) {
-//            return Optional.empty();
-//        } else {
-//            return Optional.of(listOutputFileServiceDto);
-//        }
     }
 
     private final Predicate<List<String>> moreThanOneValidLine = linesOfFileAsList ->

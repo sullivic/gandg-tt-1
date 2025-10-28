@@ -21,11 +21,6 @@ public class AverageSpeedOrTopSpeedParserImpl implements AverageSpeedOrTopSpeedP
             throw new ValidationFailedException(returnAverageSpeedFloatEither.getLeft());
         } else {
             return returnAverageSpeedFloatEither.get().isPresent();
-//            if (returnAverageSpeedFloatEither.get().isEmpty()) {
-//                return false;
-//            } else {
-//                return true;
-//            }
         }
     }
 

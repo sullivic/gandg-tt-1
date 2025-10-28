@@ -16,27 +16,12 @@ public class IdCodeParserTest {
             "NULL"
             "     "
     """)
-//    @Test
     void nullOrEmptyStringFailed(String inputParamToBeParsed) {
 
         // 1st+2nd+3rd] given+when
         boolean parseIdCodeOk = ID_CODE_PARSER.processIdCode(inputParamToBeParsed);
         // 1st+2nd+3rd] then
         assertThat(parseIdCodeOk).isFalse();
-
-
-//        // 1st] given+when
-//        boolean parseIdCodeOkEmptyString = ID_CODE_PARSER.processIdCode("");
-//        // 1st] then
-//        assertThat(parseIdCodeOkEmptyString).isFalse();
-//        // 2nd] given+when
-//        boolean parseIdCodeOkNullString = ID_CODE_PARSER.processIdCode(null);
-//        // 2nd] then
-//        assertThat(parseIdCodeOkNullString).isFalse();
-//        // 3rd] given+when
-//        boolean parseIdCodeOkStringButBlank = ID_CODE_PARSER.processIdCode("    ");
-//        // 3rd] then
-//        assertThat(parseIdCodeOkStringButBlank).isFalse();
     }
 
     @Test

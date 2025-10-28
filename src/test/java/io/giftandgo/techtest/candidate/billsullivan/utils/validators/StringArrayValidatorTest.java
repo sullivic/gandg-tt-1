@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import java.util.Optional;
+import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -54,10 +55,7 @@ public class StringArrayValidatorTest {
         Optional<String[]> stringArrayOptional = parsedStringArrayEither.get();
         assertThat(stringArrayOptional).isPresent();
         String[] stringArrayReturned = stringArrayOptional.get();
-        assertThat(stringArrayReturned).isNotNull().hasSize(lengthOfStringArrayToVerify);
-        assertThat("one").isEqualTo(stringArrayReturned[0]);
-        assertThat("two").isEqualTo(stringArrayReturned[1]);
-        assertThat("three").isEqualTo(stringArrayReturned[2]);
+        ASSERT_STRING_ARRAY.accept(stringArrayReturned, lengthOfStringArrayToVerify);
     }
 
 
@@ -102,9 +100,15 @@ public class StringArrayValidatorTest {
         Optional<String[]> stringArrayOptional = parsedStringArrayEither.get();
         assertThat(stringArrayOptional).isPresent();
         String[] stringArrayReturned = stringArrayOptional.get();
+        ASSERT_STRING_ARRAY.accept(stringArrayReturned, lengthOfStringArrayToVerify);
+    }
+
+
+    private static final BiConsumer<String[], Integer> ASSERT_STRING_ARRAY = (stringArrayReturned, lengthOfStringArrayToVerify) -> {
         assertThat(stringArrayReturned).isNotNull().hasSize(lengthOfStringArrayToVerify);
         assertThat("one").isEqualTo(stringArrayReturned[0]);
         assertThat("two").isEqualTo(stringArrayReturned[1]);
         assertThat("three").isEqualTo(stringArrayReturned[2]);
-    }
+    };
+
 }

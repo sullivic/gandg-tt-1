@@ -37,9 +37,7 @@ public class AuditDatabaseServiceImpl implements AuditDatabaseService {
     // NOTE: as a good alternative, we could have used Either<>
     @Override
     public Optional<RuntimeException> trustedSaveToAuditTable(long requestTimestampStart, HttpStatus responseHttpStatus, String requestUri, String requestCountryCode, String requestIpAddress, String requestIpProviderIsp) {
-        log.info("zoneIdentifier = {}", this.zoneIdentifier); // TEMPORARY
-//        ZoneId zoneId = ZoneId.of("Europe/London"); // TODO: swap with the zoneIdentifier
-        ZoneId zoneId = ZoneId.of(this.zoneIdentifier); // TODO: swap with the zoneIdentifier
+        ZoneId zoneId = ZoneId.of(this.zoneIdentifier);
         AuditEntity auditEntity =
                 AuditEntity
                         .builder()
@@ -56,10 +54,10 @@ public class AuditDatabaseServiceImpl implements AuditDatabaseService {
             AuditEntity auditEntityCompletelySaved = auditRepository.save(auditEntity);
             return Optional.empty();
         } catch (IllegalArgumentException illegalArgumentException) {
-            log.error("AuditDatabaseService method=trustedSavetoAuditTable(), IllegalArgumentException occurred while trying to persist record, message {}", illegalArgumentException.getMessage());
+            log.error("AuditDatabaseService method=trustedSaveToAuditTable(), IllegalArgumentException occurred while trying to persist record, message {}", illegalArgumentException.getMessage());
             return Optional.of(illegalArgumentException);
         } catch (OptimisticEntityLockException optimisticLockingFailureException) {
-            log.error("AuditDatabaseService method=trustedSavetoAuditTable(), OptimisticLockingFailureException occurred while trying to persist record, message {}", optimisticLockingFailureException.getMessage());
+            log.error("AuditDatabaseService method=trustedSaveToAuditTable(), OptimisticLockingFailureException occurred while trying to persist record, message {}", optimisticLockingFailureException.getMessage());
             return Optional.of(optimisticLockingFailureException);
         }
     }

@@ -12,7 +12,7 @@ public class StringMatchesRegexUtil implements Predicate<String> {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
-    //regex = "\\d[A-Z]\\d[A-z]\\d\\d";
+    //regex for ID CODE FORMAT "\\d[A-Z]\\d[A-z]\\d\\d";
     private final String regex;
 
     public StringMatchesRegexUtil(String regex) {

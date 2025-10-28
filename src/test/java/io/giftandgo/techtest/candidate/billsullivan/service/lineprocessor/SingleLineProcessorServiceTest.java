@@ -48,14 +48,9 @@ public class SingleLineProcessorServiceTest {
             ""
             "     "
     """)
-//    @Test
     void nullOrBlankOrEmptyInputParameterFailed(String inputParamToBeProcessed) {
 
         assertThat(singleLineProcessorService.processSingleLine(inputParamToBeProcessed, "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
-
-//        assertThat(singleLineProcessorService.processSingleLine(null, "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
-//        assertThat(singleLineProcessorService.processSingleLine("", "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
-//        assertThat(singleLineProcessorService.processSingleLine("    ", "UK", "My Mr AWS boy who is not allowed on this service")).isEmpty();
     }
 
     @Test

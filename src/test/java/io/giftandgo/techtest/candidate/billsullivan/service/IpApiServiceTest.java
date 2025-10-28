@@ -36,16 +36,6 @@ public class IpApiServiceTest {
     void retrieveMetadataForIpWhitelisting_Successful() {
         // given
         IpApiResponse ipApiResponseWireMock = populateIpApiResponse.get();
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
 
         when(ipApiClient.validateForWhitelistedIpAddress(VALID_AND_WELL_FORMED_IP_ADDRESS)).thenReturn(ipApiResponseWireMock);
 
@@ -65,16 +55,6 @@ public class IpApiServiceTest {
     @Test
     void retrieveMetadataForIpWhitelisting_FailedDueToInvalidIpAddressFormat() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
 
         when(ipApiClient.validateForWhitelistedIpAddress(INVALID_IP_ADDRESS)).thenThrow(new MyAppR4jException("Ip Address Provided was invalid format"));
         // when
@@ -85,78 +65,37 @@ public class IpApiServiceTest {
     @Test
     void retrieveMetadataForIpWhitelisting_FailedDueToNullIpAddress() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
-
-        when(ipApiClient.validateForWhitelistedIpAddress(null)).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "+null));
+        String nullIpAddress = null;
+        when(ipApiClient.validateForWhitelistedIpAddress(nullIpAddress)).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "+null));
         // when
-        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted(null)).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "+null);
-        verify(ipApiClient).validateForWhitelistedIpAddress(null);
+        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted(nullIpAddress)).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "+null);
+        verify(ipApiClient).validateForWhitelistedIpAddress(nullIpAddress);
     }
 
     @Test
     void retrieveMetadataForIpWhitelisting_FailedDueToEmptyStringIpAddress() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
-
-        when(ipApiClient.validateForWhitelistedIpAddress("")).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "));
+        String emptySpaceIpAddress = "";
+        when(ipApiClient.validateForWhitelistedIpAddress(emptySpaceIpAddress)).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "));
         // when
-        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted("")).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = ");
-        verify(ipApiClient).validateForWhitelistedIpAddress("");
+        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted(emptySpaceIpAddress)).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = ");
+        verify(ipApiClient).validateForWhitelistedIpAddress(emptySpaceIpAddress);
     }
 
     @Test
     void retrieveMetadataForIpWhitelisting_FailDueToBlankStringIpAddress() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
-
-        when(ipApiClient.validateForWhitelistedIpAddress("    ")).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "));
+        String emptyBlankStringIpAddress = "     ";
+        when(ipApiClient.validateForWhitelistedIpAddress(emptyBlankStringIpAddress)).thenThrow(new MyAppR4jException("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = "));
 
         // when
-        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted("    ")).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = ");
-        verify(ipApiClient).validateForWhitelistedIpAddress("    ");
+        assertThatThrownBy(() -> ipApiService.retrieveThenValidateIpIsWhitelisted(emptyBlankStringIpAddress)).isInstanceOf(MyAppR4jException.class).hasMessage("IpApiClientImpl about check check the incoming Ip-Address for whitelisting, failed due to incoming ip address is empty/null/blank, here is the raw value = ");
+        verify(ipApiClient).validateForWhitelistedIpAddress(emptyBlankStringIpAddress);
     }
 
     @Test
     void retrieveMetadataForIpWhitelisting_FailedDueToReturnedJsonInvalidFormat() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
-
         when(ipApiClient.validateForWhitelistedIpAddress(VALID_AND_WELL_FORMED_IP_ADDRESS)).thenThrow(new MyAppR4jException("IpApiClientImpl about response from the backend server had badly formed Json document"));
 
         // when
@@ -167,17 +106,6 @@ public class IpApiServiceTest {
     @Test
     void retrieveMetadataForIpWhitelisting_FailedDueToServerReturns400() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
-
         when(ipApiClient.validateForWhitelistedIpAddress(VALID_AND_WELL_FORMED_IP_ADDRESS)).thenThrow(new MyAppR4jException("IpApiClientImpl about response from the backend server had badly formed Json document"));
 
         // when
@@ -188,17 +116,6 @@ public class IpApiServiceTest {
     @Test
     void retrieveMetadataForIpWhitelisting_FailedDueToServerReturns401() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
-
         when(ipApiClient.validateForWhitelistedIpAddress(VALID_AND_WELL_FORMED_IP_ADDRESS)).thenThrow(new MyAppR4jException("IpApiClientImpl about response from the backend server had badly formed Json document"));
 
         // when
@@ -209,17 +126,6 @@ public class IpApiServiceTest {
     @Test
     void retrieveMetadataForIpWhitelisting_FailedDueToServerReturns403() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
-
         when(ipApiClient.validateForWhitelistedIpAddress(VALID_AND_WELL_FORMED_IP_ADDRESS)).thenThrow(new MyAppR4jException("IpApiClientImpl about response from the backend server had badly formed Json document"));
 
         // when
@@ -230,17 +136,6 @@ public class IpApiServiceTest {
     @Test
     void retrieveMetadataForIpWhitelisting_FailedDueToServerReturns404() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
-
         when(ipApiClient.validateForWhitelistedIpAddress(VALID_AND_WELL_FORMED_IP_ADDRESS)).thenThrow(new MyAppR4jException("IpApiClientImpl about response from the backend server had badly formed Json document"));
 
         // when
@@ -251,17 +146,6 @@ public class IpApiServiceTest {
     @Test
     void retrieveMetadataForIpWhitelisting_FailedDueToServerReturns500() {
         // given
-//        IpApiResponse ipApiResponseWireMock =
-//                IpApiResponse
-//                        .builder()
-//                        .status("success")
-//                        .hosting(false)
-//                        .isp("AWWS")
-//                        .as("AWWS")
-//                        .org("AWWS")
-//                        .countryCode("GB")
-//                        .build();
-
         when(ipApiClient.validateForWhitelistedIpAddress(VALID_AND_WELL_FORMED_IP_ADDRESS)).thenThrow(new MyAppR4jException("IpApiClientImpl about response from the backend server had badly formed Json document"));
 
         // when
