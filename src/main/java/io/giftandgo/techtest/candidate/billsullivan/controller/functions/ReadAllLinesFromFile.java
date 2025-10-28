@@ -1,6 +1,8 @@
 package io.giftandgo.techtest.candidate.billsullivan.controller.functions;
 
 import io.giftandgo.techtest.candidate.billsullivan.database.AuditDatabaseService;
+import io.giftandgo.techtest.candidate.billsullivan.facade.functions.PersistAuditExceptionOccurredImpl;
+import io.giftandgo.techtest.candidate.billsullivan.facade.functions.PersistAuditExceptionOccurredInterface;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -14,7 +16,7 @@ public class ReadAllLinesFromFile implements ReadAllLinesFromFileInterface {
     private static final Logger log = LoggerFactory.getLogger(ReadAllLinesFromFile.class);
 
     public final AuditDatabaseService auditDatabaseService;
-    private final PersistAuditExceptionOccurredInterface persistAuditExceptionOccurred = new PersistAuditExceptionOccurred();
+    private final PersistAuditExceptionOccurredInterface persistAuditExceptionOccurred = new PersistAuditExceptionOccurredImpl();
 
     public ReadAllLinesFromFile(AuditDatabaseService auditDatabaseService) {
         this.auditDatabaseService = auditDatabaseService;
