@@ -17,9 +17,9 @@ public class FullNameOrTransportParserImpl implements FullNameOrTransportParser 
     private final int requiredNumElementsForTransport;
 
     public FullNameOrTransportParserImpl(
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.regexpattern}") String stringArrayRegExPatternForDelimiter,
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.fullname}") int requiredNumElementsForFullName,
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.fullnameortransportparser.elementsaftersplitting.transport}") int requiredNumElementsForTransport) {
+            @Value("${spring.gift-and-go.ipapi.service.parser.lower-level.fullname-or-transport-parser.elements-after-splitting.regexpattern}") String stringArrayRegExPatternForDelimiter,
+            @Value("${spring.gift-and-go.ipapi.service.parser.lower-level.fullname-or-transport-parser.elements-after-splitting.fullname}") int requiredNumElementsForFullName,
+            @Value("${spring.gift-and-go.ipapi.service.parser.lower-level.fullname-or-transport-parser.elements-after-splitting.transport}") int requiredNumElementsForTransport) {
         this.stringArrayValidator = new StringArrayValidator(stringArrayRegExPatternForDelimiter);
         this.requiredNumElementsForFullName = requiredNumElementsForFullName;
         this.requiredNumElementsForTransport = requiredNumElementsForTransport;

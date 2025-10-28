@@ -27,7 +27,7 @@ public class AuditDatabaseServiceImpl implements AuditDatabaseService {
     private static final UuidSupplier UUID_SUPPLIER = new UuidSupplier();
 
     public AuditDatabaseServiceImpl(AuditRepository auditRepository,
-                                    @Value("${spring.giftandgo.ipapi.database.auditdatabaseservice.zoneidentifier}") String zoneIdentifier) {
+                                    @Value("${spring.gift-and-go.ipapi.database.audit-database-service.zone-identifier}") String zoneIdentifier) {
         this.auditRepository = auditRepository;
         this.zoneIdentifier = zoneIdentifier;
     }

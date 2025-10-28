@@ -16,8 +16,8 @@ public class LikesParserImpl implements LikesParser {
     private final int requiredNumElements;
 
     public LikesParserImpl(
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.likesparser.regexpattern}") String regExPatternForDelimiter,
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.likesparser.elementsaftersplitting}") int requiredNumElements) {
+            @Value("${spring.gift-and-go.ipapi.service.parser.lower-level.likes-parser.regexpattern}") String regExPatternForDelimiter,
+            @Value("${spring.gift-and-go.ipapi.service.parser.lower-level.likes-parser.elements-after-splitting}") int requiredNumElements) {
         this.stringArrayValidator = new StringArrayValidator(regExPatternForDelimiter);
         this.requiredNumElements = requiredNumElements;
     }

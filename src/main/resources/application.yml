@@ -1,17 +1,17 @@
 spring:
-  giftandgo:
+  gift-and-go:
     ipapi:
       database:
-        auditdatabaseservice.zoneidentifier: "Europe/London"
+        audit-database-service.zone-identifier: "Europe/London"
       client:
         protocol: http
         port: 80
         domainname: ip-api.com
       service:
-        parser.lowerlevel:
-          likesparser.elementsaftersplitting: 2
-          likesparser.regexpattern: " "
-          fullnameortransportparser.elementsaftersplitting:
+        parser.lower-level:
+          likes-parser.elements-after-splitting: 2
+          likes-parser.regexpattern: " "
+          fullname-or-transport-parser.elements-after-splitting:
             fullname: 2
             transport: 3
             regexpattern: " "
@@ -21,13 +21,10 @@ spring:
           banned-country-codes: "ES, US, CN"
           data-centre-providers: "AWS, GCP, Azure"
       controller:
-        csvfileprocessorcontroller:
-          endoflinecharacter: "\n"
-          outputfiledelimitercharacter: "|"
-          multipartuploadedfilename: "file-being-uploaded"
-#     -       - ES
-#            - CN
-#            - US
+        csv-file-processor-controller:
+          end-of-line-character: "\n"
+          outputfile-delimiter-character: "|"
+          multipart-uploaded-filename: "file-being-uploaded"
   datasource:
     url: jdbc:h2:mem:testdb
     driverClassName: org.h2.Driver

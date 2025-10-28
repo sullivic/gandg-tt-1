@@ -45,9 +45,9 @@ public class CsvFileProcessorController {
     public CsvFileProcessorController(
             CsvFileProcessorFacade csvFileProcessorFacade,
             AuditDatabaseService auditDatabaseService,
-            @Value("${spring.giftandgo.ipapi.controller.csvfileprocessorcontroller.endoflinecharacter}") String endOfLineCharacter,
-            @Value("${spring.giftandgo.ipapi.controller.csvfileprocessorcontroller.outputfiledelimitercharacter}") String outputFileDelimiterCharacter,
-            @Value("${spring.giftandgo.ipapi.controller.csvfileprocessorcontroller.multipartuploadedfilename}") String multipartUploadedFilename
+            @Value("${spring.gift-and-go.ipapi.controller.csv-file-processor-controller.end-of-line-character}") String endOfLineCharacter,
+            @Value("${spring.gift-and-go.ipapi.controller.csv-file-processor-controller.outputfile-delimiter-character}") String outputFileDelimiterCharacter,
+            @Value("${spring.gift-and-go.ipapi.controller.csv-file-processor-controller.multipart-uploaded-filename}") String multipartUploadedFilename
     ) {
         this.csvFileProcessorFacade = csvFileProcessorFacade;
         this.auditDatabaseService = auditDatabaseService;

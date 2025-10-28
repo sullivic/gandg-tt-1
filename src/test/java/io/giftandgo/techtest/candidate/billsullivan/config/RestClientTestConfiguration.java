@@ -9,11 +9,11 @@ import org.springframework.web.client.RestClient;
 @Configuration
 public class RestClientTestConfiguration {
 
-    @Value("${spring.giftandgo.ipapi.client.protocol}")
+    @Value("${spring.gift-and-go.ipapi.client.protocol}")
     private String protocol;
-    @Value("${spring.giftandgo.ipapi.client.port}")
+    @Value("${spring.gift-and-go.ipapi.client.port}")
     private int port;
-    @Value("${spring.giftandgo.ipapi.client.domainname}")
+    @Value("${spring.gift-and-go.ipapi.client.domainname}")
     private String domainName;
 
     @Primary

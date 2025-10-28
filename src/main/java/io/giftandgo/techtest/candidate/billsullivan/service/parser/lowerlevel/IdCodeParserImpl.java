@@ -20,8 +20,8 @@ public class IdCodeParserImpl implements IdCodeParser {
     private final Predicate<String> stringMatchesRegexUtil;
 
     public IdCodeParserImpl(
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.idcodeparser.regex}") String regex,
-            @Value("${spring.giftandgo.ipapi.service.parser.lowerlevel.idcodeparser.idcodefixedlength}") int idCodeFixedLength
+            @Value("${spring.gift-and-go.ipapi.service.parser.lower-level.idcodeparser.regex}") String regex,
+            @Value("${spring.gift-and-go.ipapi.service.parser.lower-level.idcodeparser.idcodefixedlength}") int idCodeFixedLength
     ) {
         this.regex = regex;
         this.idCodeFixedLength = idCodeFixedLength;

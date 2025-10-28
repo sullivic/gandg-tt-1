@@ -21,8 +21,8 @@ public class IpApiServiceImpl implements IpApiService {
     private final IpApiClient ipApiClient;
 
     public IpApiServiceImpl(IpApiClient ipApiClient,
-                            @Value("${spring.giftandgo.ipapi.service.ipapiservice.banned-country-codes}") List<String> bannedCountryCodes,
-                            @Value("${spring.giftandgo.ipapi.service.ipapiservice.data-centre-providers}") List<String> bannedDataCentreProviders
+                            @Value("${spring.gift-and-go.ipapi.service.ipapiservice.banned-country-codes}") List<String> bannedCountryCodes,
+                            @Value("${spring.gift-and-go.ipapi.service.ipapiservice.data-centre-providers}") List<String> bannedDataCentreProviders
     ) {
         this.ipApiClient = ipApiClient;
         this.listOfBannedCountryCodes = bannedCountryCodes;
