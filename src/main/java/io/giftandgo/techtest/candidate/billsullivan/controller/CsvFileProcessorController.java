@@ -5,7 +5,7 @@ import io.giftandgo.techtest.candidate.billsullivan.controller.functions.*;
 import io.giftandgo.techtest.candidate.billsullivan.database.AuditDatabaseService;
 import io.giftandgo.techtest.candidate.billsullivan.facade.CsvFileProcessorFacade;
 import io.giftandgo.techtest.candidate.billsullivan.facade.functions.PersistAuditExceptionOccurredImpl;
-import io.giftandgo.techtest.candidate.billsullivan.facade.functions.PersistAuditExceptionOccurredInterface;
+import io.giftandgo.techtest.candidate.billsullivan.facade.functions.PersistAuditExceptionOccurred;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
@@ -33,7 +33,7 @@ public class CsvFileProcessorController {
     private final AuditDatabaseService auditDatabaseService;
 
     private final Function<RequestParams, ResponseEntity<?>> handleAllLinesOfUploadedFileAreEmpty;
-    private final PersistAuditExceptionOccurredInterface persistAuditExceptionOccurred = new PersistAuditExceptionOccurredImpl();
+    private final PersistAuditExceptionOccurred persistAuditExceptionOccurred = new PersistAuditExceptionOccurredImpl();
     private final ReadAllLinesFromFileInterface readAllLinesFromFile;
     private final String multipartUploadedFilename;
 

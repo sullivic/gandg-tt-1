@@ -4,7 +4,7 @@ import io.giftandgo.techtest.candidate.billsullivan.client.httpresponse.IpApiRes
 import io.giftandgo.techtest.candidate.billsullivan.database.AuditDatabaseService;
 import io.giftandgo.techtest.candidate.billsullivan.facade.converter.ListOfFileServiceDtoToString;
 import io.giftandgo.techtest.candidate.billsullivan.facade.functions.PersistAuditExceptionOccurredImpl;
-import io.giftandgo.techtest.candidate.billsullivan.facade.functions.PersistAuditExceptionOccurredInterface;
+import io.giftandgo.techtest.candidate.billsullivan.facade.functions.PersistAuditExceptionOccurred;
 import io.giftandgo.techtest.candidate.billsullivan.service.IpApiService;
 import io.giftandgo.techtest.candidate.billsullivan.service.MultipleLineProcessorService;
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
@@ -36,7 +36,7 @@ public class CsvFileProcessorFacadeImpl implements CsvFileProcessorFacade {
 
     private final Function<List<OutputFileServiceDto>, String> listOfFileServiceDtoToString;
 
-    private final PersistAuditExceptionOccurredInterface persistAuditExceptionOccurred = new PersistAuditExceptionOccurredImpl();
+    private final PersistAuditExceptionOccurred persistAuditExceptionOccurred = new PersistAuditExceptionOccurredImpl();
 
     public CsvFileProcessorFacadeImpl(
             IpApiService ipApiService,

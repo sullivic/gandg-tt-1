@@ -3,7 +3,7 @@ package io.giftandgo.techtest.candidate.billsullivan.facade.functions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class PersistAuditExceptionOccurredImpl implements PersistAuditExceptionOccurredInterface {
+public class PersistAuditExceptionOccurredImpl implements PersistAuditExceptionOccurred {
 
     private static final Logger log = LoggerFactory.getLogger(PersistAuditExceptionOccurredImpl.class);
 
