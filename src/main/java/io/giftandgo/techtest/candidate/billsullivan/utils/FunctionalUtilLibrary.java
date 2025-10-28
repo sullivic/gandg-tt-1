@@ -1,7 +1,6 @@
 package io.giftandgo.techtest.candidate.billsullivan.utils;
 
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 

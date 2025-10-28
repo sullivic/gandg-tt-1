@@ -3,7 +3,6 @@ package io.giftandgo.techtest.candidate.billsullivan.utils.validators;
 import io.vavr.control.Either;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Optional;
 import java.util.function.Function;
 

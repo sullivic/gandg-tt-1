@@ -1,12 +1,14 @@
 package io.giftandgo.techtest.candidate.billsullivan.service.parser.userlevel;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.exception.ValidationFailedException;
-import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.AverageSpeedOrTopSpeedParser;
+import io.giftandgo.techtest.candidate.billsullivan.service.parser.lowerlevel.AverageSpeedOrTopSpeedParserImpl;
 import io.giftandgo.techtest.candidate.billsullivan.service.selector.TopOrAverageSpeedSelector;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import io.vavr.control.Either;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -19,35 +21,29 @@ import static org.mockito.Mockito.verify;
 public class TopAndAverageSpeedParserTest {
 
     @Mock
-    private AverageSpeedOrTopSpeedParser averageSpeedOrTopSpeedParser;
+    private AverageSpeedOrTopSpeedParserImpl averageSpeedOrTopSpeedParser;
 
-    private TopAndAverageSpeedParserInterface TOP_AND_AVERAGE_SPEED_PARSER;
+    private TopAndAverageSpeedParser TOP_AND_AVERAGE_SPEED_PARSER;
 
     @BeforeEach
     public void setup() {
-        TOP_AND_AVERAGE_SPEED_PARSER = new TopAndAverageSpeedParser(averageSpeedOrTopSpeedParser);
+        TOP_AND_AVERAGE_SPEED_PARSER = new TopAndAverageSpeedParserImpl(averageSpeedOrTopSpeedParser);
     }
 
-    @Test
-    void nullOrEmptyStringFailedForAverageSpeed() {
-        // 1st] given+when
-        Either<Boolean, Float> averageSpeedEmptyString = TOP_AND_AVERAGE_SPEED_PARSER.processAverageOrTopSpeed("", TopOrAverageSpeedSelector.AVERAGE_SPEED);
-        // 1st] then
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            ""
+            "NULL"
+            "     "
+    """)
+    void nullOrEmptyStringFailedForAverageSpeed(String inputParamToBeProcessed) {
+
+        // 1st+2nd+3rd] given+when
+        Either<Boolean, Float> averageSpeedEmptyString = TOP_AND_AVERAGE_SPEED_PARSER.processAverageOrTopSpeed(inputParamToBeProcessed, TopOrAverageSpeedSelector.AVERAGE_SPEED);
+        // 1st+2nd+3rd] then
         assertThat(averageSpeedEmptyString).isNotNull();
         assertThat(averageSpeedEmptyString.isLeft()).isTrue();
         assertThat(averageSpeedEmptyString.getLeft()).isFalse();
-        // 2nd] given+when
-        Either<Boolean, Float> averageSpeedNullString = TOP_AND_AVERAGE_SPEED_PARSER.processAverageOrTopSpeed(null, TopOrAverageSpeedSelector.AVERAGE_SPEED);
-        // 2nd] then
-        assertThat(averageSpeedNullString).isNotNull();
-        assertThat(averageSpeedNullString.isLeft()).isTrue();
-        assertThat(averageSpeedNullString.getLeft()).isFalse();
-        // 3rd] given+when
-        Either<Boolean, Float> averageSpeedValidStringButBlank = TOP_AND_AVERAGE_SPEED_PARSER.processAverageOrTopSpeed("    ", TopOrAverageSpeedSelector.AVERAGE_SPEED);
-        // 3rd] then
-        assertThat(averageSpeedValidStringButBlank).isNotNull();
-        assertThat(averageSpeedValidStringButBlank.isLeft()).isTrue();
-        assertThat(averageSpeedValidStringButBlank.getLeft()).isFalse();
     }
 
     @Test
@@ -72,17 +68,17 @@ public class TopAndAverageSpeedParserTest {
         verify(averageSpeedOrTopSpeedParser).processAverageSpeed("34.5566");
     }
 
-    @Test
-    void nullOrEmptyStringFailedForTopSpeed() {
-        // 1st] given+when
-        when(averageSpeedOrTopSpeedParser.processTopSpeed("")).thenThrow(new ValidationFailedException("problem with input parameters"));
-        assertThatThrownBy(() -> TOP_AND_AVERAGE_SPEED_PARSER.processAverageOrTopSpeed("", TopOrAverageSpeedSelector.TOP_SPEED)).isInstanceOf(ValidationFailedException.class).hasMessage("problem with input parameters");
-        // 2nd] given+when
-        when(averageSpeedOrTopSpeedParser.processTopSpeed(null)).thenThrow(new ValidationFailedException("problem with input parameters"));
-        assertThatThrownBy(() -> TOP_AND_AVERAGE_SPEED_PARSER.processAverageOrTopSpeed(null, TopOrAverageSpeedSelector.TOP_SPEED)).isInstanceOf(ValidationFailedException.class).hasMessage("problem with input parameters");
-        // 3rd] given+when
-        when(averageSpeedOrTopSpeedParser.processTopSpeed("    ")).thenThrow(new ValidationFailedException("problem with input parameters"));
-        assertThatThrownBy(() -> TOP_AND_AVERAGE_SPEED_PARSER.processAverageOrTopSpeed("    ", TopOrAverageSpeedSelector.TOP_SPEED)).isInstanceOf(ValidationFailedException.class).hasMessage("problem with input parameters");
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            ""
+            "NULL"
+            "     "
+    """)
+    void nullOrEmptyStringFailedForTopSpeed(String inputParamToBeProcessed) {
+
+        // 1st+2nd+3rd] given+when
+        when(averageSpeedOrTopSpeedParser.processTopSpeed(inputParamToBeProcessed)).thenThrow(new ValidationFailedException("problem with input parameters"));
+        assertThatThrownBy(() -> TOP_AND_AVERAGE_SPEED_PARSER.processAverageOrTopSpeed(inputParamToBeProcessed, TopOrAverageSpeedSelector.TOP_SPEED)).isInstanceOf(ValidationFailedException.class).hasMessage("problem with input parameters");
     }
 
     @Test

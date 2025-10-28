@@ -1,7 +1,7 @@
 package io.giftandgo.techtest.candidate.billsullivan.service;
 
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
-import io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor.SingleLineProcessorService;
+import io.giftandgo.techtest.candidate.billsullivan.service.lineprocessor.SingleLineProcessorServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -10,6 +10,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
@@ -19,9 +20,9 @@ import static org.mockito.Mockito.verify;
 public class MultipleLineProcessorServiceTest {
 
     @Mock
-    private SingleLineProcessorService singleLineProcessorService;
+    private SingleLineProcessorServiceImpl singleLineProcessorService;
 
-    private MultipleLineProcessorServiceInterface multipleLineProcessorService;
+    private MultipleLineProcessorService multipleLineProcessorService;
 
     private static final String INVALID_UUID_FORMAT = "18148426-89e1-11ee-b9d1-0242ac1200022222222|1X1D14|John Smith|Likes Apricots|Rides A Bike|6.2|12.1";
     private static final String VALID_UUID_FORMAT = "18148426-89e1-11ee-b9d1-0242ac120002|1X1D14|John Smith|Likes Apricots|Rides A Bike|6.2|12.1";
@@ -29,7 +30,7 @@ public class MultipleLineProcessorServiceTest {
 
     @BeforeEach
     public void setup() {
-        multipleLineProcessorService = new MultipleLineProcessorService(singleLineProcessorService);
+        multipleLineProcessorService = new MultipleLineProcessorServiceImpl(singleLineProcessorService);
     }
 
     @Test
@@ -47,13 +48,8 @@ public class MultipleLineProcessorServiceTest {
     @Test
     void oneLineInListInput() {
         // given+when
-        OutputFileServiceDto outputFileServiceDto =
-                OutputFileServiceDto
-                        .builder()
-                        .fullName("John Smith")
-                        .topSpeed(12.1f)
-                        .transport("Rides A Bike")
-                        .build();
+        OutputFileServiceDto outputFileServiceDto = POPULATE_OUTPUT_FILE_SERVICE_DTO_JOHN_SMITH.get();
+
         when(singleLineProcessorService.processSingleLine(VALID_UUID_FORMAT, "UK", "My Mr AWS boy who is not allowed on this service")).thenReturn(Optional.of(outputFileServiceDto));
         Optional<List<OutputFileServiceDto>> optionalOfListOfOutputFileServiceDtoOneValidLine = multipleLineProcessorService.handleAllLinesOfUploadedFile(List.of(VALID_UUID_FORMAT), "UK", "My Mr AWS boy who is not allowed on this service");
         // then
@@ -69,13 +65,8 @@ public class MultipleLineProcessorServiceTest {
     @Test
     void multipleLinesInListInputButOneIsInvalid() {
         // given+when
-        OutputFileServiceDto outputFileServiceDto =
-                OutputFileServiceDto
-                        .builder()
-                        .fullName("John Smith")
-                        .topSpeed(12.1f)
-                        .transport("Rides A Bike")
-                        .build();
+        OutputFileServiceDto outputFileServiceDto = POPULATE_OUTPUT_FILE_SERVICE_DTO_JOHN_SMITH.get();
+
         OutputFileServiceDto outputFileServiceDtoSecond =
                 OutputFileServiceDto
                         .builder()
@@ -97,13 +88,8 @@ public class MultipleLineProcessorServiceTest {
     @Test
     void multipleLinesInListInputAndAllAreValid() {
         // given+when
-        OutputFileServiceDto outputFileServiceDto =
-                OutputFileServiceDto
-                        .builder()
-                        .fullName("John Smith")
-                        .topSpeed(12.1f)
-                        .transport("Rides A Bike")
-                        .build();
+        OutputFileServiceDto outputFileServiceDto = POPULATE_OUTPUT_FILE_SERVICE_DTO_JOHN_SMITH.get();
+
         OutputFileServiceDto outputFileServiceDtoSecond =
                 OutputFileServiceDto
                         .builder()
@@ -121,4 +107,12 @@ public class MultipleLineProcessorServiceTest {
         verify(singleLineProcessorService).processSingleLine(VALID_UUID_FORMAT, "UK", "My Mr AWS boy who is not allowed on this service");
         verify(singleLineProcessorService).processSingleLine(VALID_UUID_FORMAT_SECOND, "UK", "My Mr AWS boy who is not allowed on this service");
     }
+
+    private static final Supplier<OutputFileServiceDto> POPULATE_OUTPUT_FILE_SERVICE_DTO_JOHN_SMITH = () ->
+                OutputFileServiceDto
+                        .builder()
+                        .fullName("John Smith")
+                        .topSpeed(12.1f)
+                        .transport("Rides A Bike")
+                        .build();
 }

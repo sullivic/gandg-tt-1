@@ -1,5 +1,5 @@
 plugins {
-    id("org.springframework.boot") version("${springframeworkBootLibraryVersion}")//("3.5.5")
+    id("org.springframework.boot") version("${springframeworkBootLibraryVersion}")
     id("java")
 }
 
@@ -22,29 +22,27 @@ dependencies {
     compileOnly "org.projectlombok:lombok:${projectLombokLibraryVersion}"
     annotationProcessor "org.projectlombok:lombok:${projectLombokLibraryVersion}"
 
-    implementation("org.springframework.boot:spring-boot-starter")
-    implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("org.springframework.boot:spring-boot-starter-json")
+    // spring-boot dependencies
+    implementation "org.springframework.boot:spring-boot-starter"
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-starter-json"
+    implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    // spring-framework dependencies
+    implementation "org.springframework:spring-web:${springframeworkLibraryVersion}"
+    implementation "org.springframework:spring-context:${springframeworkLibraryVersion}"
 
-    implementation("org.springframework:spring-web:${springframeworkLibraryVersion}")
-    implementation("org.springframework:spring-context:${springframeworkLibraryVersion}")
-
-    implementation("org.apache.commons:commons-lang3:${apacheCommonsLangThreeLibraryVersion}")
-
-    implementation("org.slf4j:slf4j-api:${slfFourJLibraryVersion}")
-
+    // 3rd party
+    implementation "org.apache.commons:commons-lang3:${apacheCommonsLangThreeLibraryVersion}"
+    implementation "org.slf4j:slf4j-api:${slfFourJLibraryVersion}"
     implementation "org.projectlombok:lombok:${projectLombokLibraryVersion}"
-
-    implementation("io.vavr:vavr:${vavrLibraryVersion}")
-
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-
+    implementation "io.vavr:vavr:${vavrLibraryVersion}"
     implementation "com.h2database:h2:${hTwoDatabaseVersion}"
 
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("org.wiremock:wiremock-standalone:${wiremockStandaloneVersion}")
+    // testing gradle dependencies.
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "org.wiremock:wiremock-standalone:${wiremockStandaloneVersion}"
 
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
 tasks.named('test', Test) {

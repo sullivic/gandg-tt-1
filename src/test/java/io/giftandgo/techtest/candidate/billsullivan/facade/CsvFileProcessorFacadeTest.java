@@ -2,8 +2,8 @@ package io.giftandgo.techtest.candidate.billsullivan.facade;
 
 import io.giftandgo.techtest.candidate.billsullivan.client.exceptions.MyAppR4jException;
 import io.giftandgo.techtest.candidate.billsullivan.client.httpresponse.IpApiResponse;
-import io.giftandgo.techtest.candidate.billsullivan.service.IpApiService;
-import io.giftandgo.techtest.candidate.billsullivan.service.MultipleLineProcessorService;
+import io.giftandgo.techtest.candidate.billsullivan.service.IpApiServiceImpl;
+import io.giftandgo.techtest.candidate.billsullivan.service.MultipleLineProcessorServiceImpl;
 import io.giftandgo.techtest.candidate.billsullivan.service.dto.OutputFileServiceDto;
 import io.vavr.control.Either;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,6 +14,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
@@ -24,19 +26,28 @@ import static org.mockito.Mockito.verify;
 public class CsvFileProcessorFacadeTest {
 
     @Mock
-    private IpApiService ipApiService;
+    private IpApiServiceImpl ipApiService;
     @Mock
-    private MultipleLineProcessorService multipleLineProcessorService;
+    private MultipleLineProcessorServiceImpl multipleLineProcessorService;
 
-    private CsvFileProcessorFacadeInterface csvFileProcessorFacade;
+    private CsvFileProcessorFacade csvFileProcessorFacade;
 
     @BeforeEach
     public void setup() {
-        csvFileProcessorFacade = new CsvFileProcessorFacade(ipApiService, multipleLineProcessorService);
+        csvFileProcessorFacade = new CsvFileProcessorFacadeImpl(ipApiService, multipleLineProcessorService);
     }
 
+    private static final Supplier<IpApiResponse> POPULATE_AWS_UK_API_RESPONSE = () ->
+                IpApiResponse
+                        .builder()
+                        .countryCode("UK")
+                        .org("AWS")
+                        .as("Mr AWS boy")
+                        .isp("My Mr AWS boy who is not allowed on this service")
+                        .build();
+
     @Test
-    public void failureDueToCouldNotRetrieveIpWhitelistedMetadataToValidate() {
+    public void failureCouldNotRetrieveIpWhitelistedMetadata() {
 
         String randomIpAddress = "86.154.60.78";
         List<String> linesInSingleFile = List.of(
@@ -46,17 +57,17 @@ public class CsvFileProcessorFacadeTest {
                 );
 
         // given
-        when(ipApiService.httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress)).thenThrow(new MyAppR4jException("A server side problem occurred when trying to retrieve the metadata to validate Ip address. Cannot process"));
+        when(ipApiService.retrieveThenValidateIpIsWhitelisted(randomIpAddress)).thenThrow(new MyAppR4jException("A server side problem occurred when trying to retrieve the metadata to validate Ip address. Cannot process"));
 
         // when
         assertThatThrownBy(() -> csvFileProcessorFacade.checkIpWhitelistedThenProcessUploadedFileContents(linesInSingleFile, randomIpAddress)).isInstanceOf(MyAppR4jException.class).hasMessage("A server side problem occurred when trying to retrieve the metadata to validate Ip address. Cannot process");
 
         // then
-        verify(ipApiService).httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress);
+        verify(ipApiService).retrieveThenValidateIpIsWhitelisted(randomIpAddress);
     }
 
     @Test
-    public void failureDueToFoundToBeOnABannedDataCentre() {
+    public void failureFoundToBeOnABannedDataCentre() {
 
         String randomIpAddress = "86.154.60.78";
         List<String> linesInSingleFile = List.of(
@@ -65,23 +76,17 @@ public class CsvFileProcessorFacadeTest {
                 "1afb6f5d-a7c2-4311-a92d-974f3180ff5e|3X3D35|Jenny Walters|Likes Avocados|Rides A Scooter|8.5|15.3"
         );
         // given
-        IpApiResponse ipApiResponse =
-                IpApiResponse
-                        .builder()
-                        .countryCode("UK")
-                        .org("AWS")
-                        .as("Mr AWS boy")
-                        .isp("My Mr AWS boy who is not allowed on this service")
-                        .build();
-        when(ipApiService.httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress)).thenReturn(ipApiResponse);
-        when(ipApiService.incomingHttpRequestDoesMatchBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp())).thenReturn(true);
+        IpApiResponse ipApiResponse = POPULATE_AWS_UK_API_RESPONSE.get();
+
+        when(ipApiService.retrieveThenValidateIpIsWhitelisted(randomIpAddress)).thenReturn(ipApiResponse);
+        when(ipApiService.incomingRequestMatchesBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp())).thenReturn(true);
 
         // when
         Either<String, Optional<List<OutputFileServiceDto>>> resultEither = csvFileProcessorFacade.checkIpWhitelistedThenProcessUploadedFileContents(linesInSingleFile, randomIpAddress);
 
         // then
-        verify(ipApiService).httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress);
-        verify(ipApiService).incomingHttpRequestDoesMatchBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp());
+        verify(ipApiService).retrieveThenValidateIpIsWhitelisted(randomIpAddress);
+        verify(ipApiService).incomingRequestMatchesBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp());
         assertThat(resultEither).isNotNull();
         assertThat(resultEither.isLeft()).isTrue();
         String errorMessage = resultEither.getLeft();
@@ -89,7 +94,7 @@ public class CsvFileProcessorFacadeTest {
     }
 
     @Test
-    public void failureDueToFoundToBeOnABannedCountryCode() {
+    public void failureFoundToBeOnABannedCountryCode() {
 
         String randomIpAddress = "86.154.60.78";
         List<String> linesInSingleFile = List.of(
@@ -98,25 +103,19 @@ public class CsvFileProcessorFacadeTest {
                 "1afb6f5d-a7c2-4311-a92d-974f3180ff5e|3X3D35|Jenny Walters|Likes Avocados|Rides A Scooter|8.5|15.3"
         );
         // given
-        IpApiResponse ipApiResponse =
-                IpApiResponse
-                        .builder()
-                        .countryCode("UK")
-                        .org("AWS")
-                        .as("Mr AWS boy")
-                        .isp("My Mr AWS boy who is not allowed on this service")
-                        .build();
-        when(ipApiService.httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress)).thenReturn(ipApiResponse);
-        when(ipApiService.incomingHttpRequestDoesMatchBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp())).thenReturn(false);
-        when(ipApiService.incomingHttpRequestDoesMatchBannedIpAddressList(ipApiResponse.getCountryCode())).thenReturn(true);
+        IpApiResponse ipApiResponse = POPULATE_AWS_UK_API_RESPONSE.get();
+
+        when(ipApiService.retrieveThenValidateIpIsWhitelisted(randomIpAddress)).thenReturn(ipApiResponse);
+        when(ipApiService.incomingRequestMatchesBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp())).thenReturn(false);
+        when(ipApiService.incomingRequestMatchesBannedIpAddressList(ipApiResponse.getCountryCode())).thenReturn(true);
 
         // when
         Either<String, Optional<List<OutputFileServiceDto>>> resultEither = csvFileProcessorFacade.checkIpWhitelistedThenProcessUploadedFileContents(linesInSingleFile, randomIpAddress);
 
         // then
-        verify(ipApiService).httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress);
-        verify(ipApiService).incomingHttpRequestDoesMatchBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp());
-        verify(ipApiService).incomingHttpRequestDoesMatchBannedIpAddressList(ipApiResponse.getCountryCode());
+        verify(ipApiService).retrieveThenValidateIpIsWhitelisted(randomIpAddress);
+        verify(ipApiService).incomingRequestMatchesBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp());
+        verify(ipApiService).incomingRequestMatchesBannedIpAddressList(ipApiResponse.getCountryCode());
         assertThat(resultEither).isNotNull();
         assertThat(resultEither.isLeft()).isTrue();
         String errorMessage = resultEither.getLeft();
@@ -126,7 +125,7 @@ public class CsvFileProcessorFacadeTest {
 
 
     @Test
-    public void failureDueToErrorWhileProcessingMultipleLinesOfUploadedFile() {
+    public void failureErrorWhileProcessingMultipleLinesOfUploadedFile() {
         // given
         String randomIpAddress = "86.154.60.78";
         List<String> linesInSingleFile = List.of(
@@ -134,26 +133,20 @@ public class CsvFileProcessorFacadeTest {
                 "3ce2d17b-e66a-4c1e-bca3-40eb1c9222c7|2X2D24|Mike Smith|Likes Grape|Drives an SUV|35.0|95.5",
                 "1afb6f5d-a7c2-4311-a92d-974f3180ff5e|3X3D35|Jenny Walters|Likes Avocados|Rides A Scooter|8.5|15.3"
         );
-        IpApiResponse ipApiResponse =
-                IpApiResponse
-                        .builder()
-                        .countryCode("UK")
-                        .org("AWS")
-                        .as("Mr AWS boy")
-                        .isp("My Mr AWS boy who is not allowed on this service")
-                        .build();
-        when(ipApiService.httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress)).thenReturn(ipApiResponse);
-        when(ipApiService.incomingHttpRequestDoesMatchBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp())).thenReturn(false);
-        when(ipApiService.incomingHttpRequestDoesMatchBannedIpAddressList(ipApiResponse.getCountryCode())).thenReturn(false);
+        IpApiResponse ipApiResponse = POPULATE_AWS_UK_API_RESPONSE.get();
+
+        when(ipApiService.retrieveThenValidateIpIsWhitelisted(randomIpAddress)).thenReturn(ipApiResponse);
+        when(ipApiService.incomingRequestMatchesBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp())).thenReturn(false);
+        when(ipApiService.incomingRequestMatchesBannedIpAddressList(ipApiResponse.getCountryCode())).thenReturn(false);
         when(multipleLineProcessorService.handleAllLinesOfUploadedFile(linesInSingleFile, "UK", "My Mr AWS boy who is not allowed on this service")).thenReturn(Optional.empty());
 
         // when
         Either<String, Optional<List<OutputFileServiceDto>>> resultEither = csvFileProcessorFacade.checkIpWhitelistedThenProcessUploadedFileContents(linesInSingleFile, randomIpAddress);
 
         // then
-        verify(ipApiService).httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress);
-        verify(ipApiService).incomingHttpRequestDoesMatchBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp());
-        verify(ipApiService).incomingHttpRequestDoesMatchBannedIpAddressList(ipApiResponse.getCountryCode());
+        verify(ipApiService).retrieveThenValidateIpIsWhitelisted(randomIpAddress);
+        verify(ipApiService).incomingRequestMatchesBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp());
+        verify(ipApiService).incomingRequestMatchesBannedIpAddressList(ipApiResponse.getCountryCode());
         verify(multipleLineProcessorService).handleAllLinesOfUploadedFile(linesInSingleFile, "UK", "My Mr AWS boy who is not allowed on this service");
         assertThat(resultEither).isNotNull();
         assertThat(resultEither.isRight()).isTrue();
@@ -172,14 +165,8 @@ public class CsvFileProcessorFacadeTest {
                 "3ce2d17b-e66a-4c1e-bca3-40eb1c9222c7|2X2D24|Mike Smith|Likes Grape|Drives an SUV|35.0|95.5",
                 "1afb6f5d-a7c2-4311-a92d-974f3180ff5e|3X3D35|Jenny Walters|Likes Avocados|Rides A Scooter|8.5|15.3"
         );
-        IpApiResponse ipApiResponse =
-                IpApiResponse
-                        .builder()
-                        .countryCode("UK")
-                        .org("AWS")
-                        .as("Mr AWS boy")
-                        .isp("My Mr AWS boy who is not allowed on this service")
-                        .build();
+        IpApiResponse ipApiResponse = POPULATE_AWS_UK_API_RESPONSE.get();
+
         OutputFileServiceDto outputFileServiceDto =
                 OutputFileServiceDto
                         .builder()
@@ -187,18 +174,18 @@ public class CsvFileProcessorFacadeTest {
                         .topSpeed(154.67f)
                         .fullName("John Doe")
                         .build();
-        when(ipApiService.httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress)).thenReturn(ipApiResponse);
-        when(ipApiService.incomingHttpRequestDoesMatchBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp())).thenReturn(false);
-        when(ipApiService.incomingHttpRequestDoesMatchBannedIpAddressList(ipApiResponse.getCountryCode())).thenReturn(false);
+        when(ipApiService.retrieveThenValidateIpIsWhitelisted(randomIpAddress)).thenReturn(ipApiResponse);
+        when(ipApiService.incomingRequestMatchesBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp())).thenReturn(false);
+        when(ipApiService.incomingRequestMatchesBannedIpAddressList(ipApiResponse.getCountryCode())).thenReturn(false);
         when(multipleLineProcessorService.handleAllLinesOfUploadedFile(linesInSingleFile, "UK", "My Mr AWS boy who is not allowed on this service")).thenReturn(Optional.of(List.of(outputFileServiceDto)));
 
         // when
         Either<String, Optional<List<OutputFileServiceDto>>> resultEither = csvFileProcessorFacade.checkIpWhitelistedThenProcessUploadedFileContents(linesInSingleFile, randomIpAddress);
 
         // then
-        verify(ipApiService).httpRetrieveAndValidateIpIsWhitelisted(randomIpAddress);
-        verify(ipApiService).incomingHttpRequestDoesMatchBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp());
-        verify(ipApiService).incomingHttpRequestDoesMatchBannedIpAddressList(ipApiResponse.getCountryCode());
+        verify(ipApiService).retrieveThenValidateIpIsWhitelisted(randomIpAddress);
+        verify(ipApiService).incomingRequestMatchesBannedDataCentreProviderList(ipApiResponse.getOrg(),ipApiResponse.getAs(),ipApiResponse.getIsp());
+        verify(ipApiService).incomingRequestMatchesBannedIpAddressList(ipApiResponse.getCountryCode());
         verify(multipleLineProcessorService).handleAllLinesOfUploadedFile(linesInSingleFile, "UK", "My Mr AWS boy who is not allowed on this service");
         assertThat(resultEither).isNotNull();
         assertThat(resultEither.isRight()).isTrue();
@@ -206,12 +193,13 @@ public class CsvFileProcessorFacadeTest {
         assertThat(outputFileServiceDtosOptional).isNotNull().isPresent();
         List<OutputFileServiceDto> outputFileServiceDtos = outputFileServiceDtosOptional.get();
         assertThat(outputFileServiceDtos).hasSize(1);
-        assertThat(outputFileServiceDtos.stream().anyMatch(outputFileServiceDtoInner ->
-                            outputFileServiceDtoInner.getTransport().equals("Driving My Car")
-                            &&
-                            outputFileServiceDtoInner.getFullName().equals("John Doe")
-                            &&
-                            outputFileServiceDtoInner.getTopSpeed().equals(154.67f))).isTrue();
+        assertThat(outputFileServiceDtos.stream().anyMatch(OUTPUT_FILE_SERVICE_DTO_CHECK)).isTrue();
     }
 
+    private static final Predicate<OutputFileServiceDto> OUTPUT_FILE_SERVICE_DTO_CHECK = outputFileServiceDto ->
+        outputFileServiceDto.getTransport().equals("Driving My Car")
+        &&
+        outputFileServiceDto.getFullName().equals("John Doe")
+        &&
+        outputFileServiceDto.getTopSpeed().equals(154.67f);
 }

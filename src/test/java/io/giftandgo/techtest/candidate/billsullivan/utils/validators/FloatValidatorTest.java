@@ -2,6 +2,9 @@ package io.giftandgo.techtest.candidate.billsullivan.utils.validators;
 
 import io.vavr.control.Either;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -11,11 +14,14 @@ public class FloatValidatorTest {
 
     private static final Function<String, Either<Exception, Optional<Float>>> FLOAT_VALIDATOR = new FloatValidator();
 
-    @Test
-    void nullOrEmptyInput() {
-        assertThat(FLOAT_VALIDATOR.apply(null).get()).isEmpty();
-        assertThat(FLOAT_VALIDATOR.apply("").get()).isEmpty();
-        assertThat(FLOAT_VALIDATOR.apply("    ").get()).isEmpty();
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '"', nullValues = { "NULL" }, textBlock = """
+            "NULL"
+            ""
+            "     "
+    """)
+    void nullOrEmptyInput(String inputParamToBeParsed) {
+        assertThat(FLOAT_VALIDATOR.apply(inputParamToBeParsed).get()).isEmpty();
     }
 
     @Test
